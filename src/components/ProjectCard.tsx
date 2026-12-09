@@ -1,135 +1,60 @@
-import ArrowIcon from './ArrowIcon';
-import AppScreenshotPreview from './AppScreenshotPreview';
 import type { Project } from '../data/projects';
-
-interface ProjectCardProps {
-  project: Project;
-}
-
-function ProjectCard({ project }: ProjectCardProps) {
-  const isApp = project.preview.kind === 'app';
-  const imageUrl = `${import.meta.env.BASE_URL}${project.preview.image}`;
+import AppScreenshotPreview from './AppScreenshotPreview';
+import { currentBuild } from '../data/portfolio';
+function ProjectCard({ project }: { project: Project }) {
   return (
-    <article
-      className={`project-card ${project.featured ? 'project-card-featured' : ''}`}
-      aria-labelledby={`${project.id}-title`}
-    >
-      <div className={`project-stage project-stage--${project.id}`}>
-        {isApp && project.preview.screenshots?.length ? (
-          <AppScreenshotPreview
-            projectId={project.id}
-            projectTitle={project.title}
-            screenshots={project.preview.screenshots}
-          />
-        ) : isApp ? (
-          <div className="phone-frame">
-            <div className="phone-island" aria-hidden="true" />
-            <div className="phone-cover">
-              <span className="phone-category">Native iOS app</span>
-              <img
-                src={imageUrl}
-                alt={project.preview.alt}
-                width="1024"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-              <strong>{project.title}</strong>
-              <span>Train. Track. Progress.</span>
-              <div className="phone-features">
-                Workout logging
-                <br />
-                Training plans
-                <br />
-                Strength progress
-              </div>
-            </div>
-            <div className="phone-home" aria-hidden="true" />
-          </div>
-        ) : (
-          <div className="browser-frame">
-            <div className="project-browser-bar" aria-hidden="true">
-              <div>
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="browser-address">
-                {project.websiteUrl
-                  ? new URL(project.websiteUrl).pathname
-                  : project.title}
-              </span>
-              <span>
-                <ArrowIcon />
-              </span>
-            </div>
-            <div className="browser-image">
-              <img
-                src={imageUrl}
-                alt={project.preview.alt}
-                width="1280"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        )}
-        <span className="stage-caption">
-          {isApp ? 'Built for iPhone' : 'Designed for the web'}{' '}
-          <span aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </span>
-      </div>
-      <div className="project-content">
-        <p className="eyebrow">
-          {project.featured ? 'Featured project / ' : ''}
-          {project.category}
+    <article className="project-card" aria-labelledby="selected-project">
+      <h2 id="selected-project">{project.title}</h2>
+      <p>{project.description}</p>
+      {project.preview.screenshots?.length ? (
+        <AppScreenshotPreview
+          projectId={project.id}
+          projectTitle={project.title}
+          screenshots={project.preview.screenshots}
+        />
+      ) : (
+        <img
+          className="project-shot"
+          src={import.meta.env.BASE_URL + project.preview.image}
+          alt={project.preview.alt}
+        />
+      )}
+      <ul className="tools" aria-label="Technologies">
+        {project.technologies.map((tech) => (
+          <li key={tech}>{tech}</li>
+        ))}
+      </ul>
+      <ul className="highlights">
+        {project.highlights.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      {project.id === 'portfolio' && (
+        <p className="build-note">
+          <strong>Currently building</strong> {currentBuild.description}
         </p>
-        <h3 id={`${project.id}-title`}>{project.title}</h3>
-        <p className="project-description">{project.description}</p>
-        <ul className="skill-tags" aria-label={`${project.title} technologies`}>
-          {project.technologies.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
-        <ul className="project-highlights">
-          {project.highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
-        <div className="project-actions">
-          {project.websiteUrl && (
-            <a
-              className="button button-small"
-              href={project.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${project.title} website (opens in a new tab)`}
-            >
-              Visit website{' '}
-              <span aria-hidden="true">
-                <ArrowIcon />
-              </span>
-            </a>
-          )}
+      )}
+      <div className="actions">
+        {project.websiteUrl && (
           <a
-            className={isApp ? 'button button-small' : 'text-link'}
-            href={project.repositoryUrl}
+            className="menu-button"
+            href={project.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View ${project.title} code on GitHub (opens in a new tab)`}
           >
-            View code{' '}
-            <span aria-hidden="true">
-              <ArrowIcon />
-            </span>
+            Visit site ↗
           </a>
-        </div>
+        )}
+        <a
+          className="menu-button"
+          href={project.repositoryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View code ↗
+        </a>
       </div>
     </article>
   );
 }
-
 export default ProjectCard;

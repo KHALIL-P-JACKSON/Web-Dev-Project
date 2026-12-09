@@ -7,22 +7,36 @@ test('loads the production page and all visible images under the Pages base path
 }) => {
   await page.goto('./');
   await expect(page).toHaveTitle(/Khalil Jackson/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Khalil');
-  await expect(page.locator('.project-card')).toHaveCount(3);
-  await expect(page.locator('.field-photo')).toHaveCount(4);
-  const images = page.locator('img');
-  for (const image of await images.all()) {
-    await image.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() =>
-        image.evaluate(
-          (element: HTMLImageElement) =>
-            element.complete && element.naturalWidth > 0
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    /Khalil/i
+  );
+  async function checkImages() {
+    for (const image of await page.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate(
+            (element: HTMLImageElement) =>
+              element.complete && element.naturalWidth > 0
+          )
         )
-      )
-      .toBe(true);
-    await expect(image).toHaveAttribute('src', /^\/Web-Dev-Project\//);
+        .toBe(true);
+      await expect(image).toHaveAttribute('src', /^\/Web-Dev-Project\//);
+    }
   }
+  await checkImages();
+  await page.getByRole('link', { name: 'Projects', exact: true }).click();
+  const choices = page
+    .getByRole('group', { name: 'Projects', exact: true })
+    .getByRole('button');
+  await expect(choices).toHaveCount(3);
+  for (const choice of await choices.all()) {
+    await choice.click();
+    await checkImages();
+  }
+  await page.goto('./#Experience');
+  await expect(page.locator('.field-photo')).toHaveCount(9);
+  await checkImages();
   const favicon = await request.get('favicon.svg');
   expect(favicon.ok()).toBe(true);
   expect(favicon.headers()['content-type']).toContain('image/svg+xml');
@@ -39,24 +53,24 @@ test('supports skip-link keyboard navigation and section anchors', async ({
   ).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  for (const section of ['Projects', 'About', 'Contact', 'Home']) {
-    await page
-      .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: section, exact: true })
-      .click();
-    await expect(page).toHaveURL(new RegExp('#' + section + '$'));
-    await expect
-      .poll(async () => {
-        const target = await page.locator('#' + section).boundingBox();
-        const header = await page.locator('header').boundingBox();
-        return Boolean(
-          target && header && target.y >= header.y + header.height - 1
-        );
-      })
-      .toBe(true);
-  }
+  await page.keyboard.press('ArrowDown');
+  const projects = page.getByRole('link', { name: 'Projects', exact: true });
+  await expect(projects).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#Experience$/);
+  await expect(page.locator('main')).toBeFocused();
+  await page.keyboard.press('Escape');
   await expect(
-    page.getByRole('link', { name: 'Say hello', exact: true })
+    page.getByRole('link', { name: 'Work & Experience', exact: true })
+  ).toBeFocused();
+  await projects.click();
+  await expect(page).toHaveURL(/#Projects$/);
+  await page.goBack();
+  await expect(projects).toBeVisible();
+  await page.getByRole('link', { name: 'Get in Touch', exact: true }).click();
+  await expect(
+    page.getByRole('link', { name: 'Jacksonkhalil05@gmail.com' })
   ).toHaveAttribute('href', 'mailto:Jacksonkhalil05@gmail.com');
 });
 
@@ -119,6 +133,8 @@ test('switches real GymTracker screens with mouse and keyboard and opens the ori
   page,
 }) => {
   await page.goto('./');
+  await page.getByRole('link', { name: 'Projects', exact: true }).click();
+  await page.getByRole('button', { name: /GymTracker/ }).click();
   const group = page.getByRole('group', { name: 'GymTracker screenshots' });
   await expect(group.getByRole('button')).toHaveCount(3);
   await expect(
@@ -168,14 +184,17 @@ test('opens original field photos and resume without broken paths', async ({
   request,
 }) => {
   await page.goto('./');
+  await page.getByRole('link', { name: 'Work & Experience' }).click();
   const links = page.locator('.field-photo-link, .resume-preview');
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(10);
   for (const link of await links.all()) {
     const href = await link.getAttribute('href');
     expect(href).toMatch(/^\/Web-Dev-Project\//);
     const response = await request.get(href!);
     expect(response.ok(), href!).toBe(true);
-    expect(response.headers()['content-type']).toMatch(/^image\//);
+    expect(response.headers()['content-type']).toMatch(
+      href!.endsWith('.pdf') ? /^application\/pdf/ : /^image\//
+    );
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', /noopener/);
   }
@@ -196,12 +215,15 @@ test('keeps controls and screenshots inside the viewport', async ({
         page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
       )
       .toBe(true);
-    for (const selector of [
-      '.navbar-links',
-      '.app-screen-preview',
-      '.field-photo-grid',
+    for (const [screen, selector] of [
+      ['Home', '.main-menu'],
+      ['Experience', '.field-photo-grid'],
+      ['Projects', '.app-screen-preview'],
     ]) {
-      const element = page.locator(selector);
+      await page.goto('./#' + screen);
+      if (screen === 'Projects')
+        await page.getByRole('button', { name: /GymTracker/ }).click();
+      const element = page.locator(selector).first();
       await element.scrollIntoViewIfNeeded();
       const bounds = await element.boundingBox();
       expect(bounds).not.toBeNull();
@@ -219,12 +241,15 @@ test('reveals content on scroll and immediately honors reduced motion', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
-  const reveal = page.locator('#Projects .section-heading');
+  await page.goto('./#About');
+  const reveal = page.locator('.field-gallery-heading').first();
   await reveal.scrollIntoViewIfNeeded();
   await expect(reveal).not.toHaveClass(/reveal-pending/);
   await expect(reveal).toHaveCSS('opacity', '1');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.reveal-pending')).toHaveCount(0);
+  await page.goto('./#Projects');
+  await page.getByRole('button', { name: /GymTracker/ }).click();
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   await expect(page.locator('.phone-screenshot')).toHaveCSS(
     'transition-duration',
@@ -239,10 +264,13 @@ for (const mode of ['light', 'dark'] as const) {
       await page.goto('./');
       if (mode === 'dark')
         await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-      const results = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      expect(results.violations).toEqual([]);
+      for (const screen of ['Home', 'Projects', 'Experience', 'Contact']) {
+        await page.goto('./#' + screen);
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze();
+        expect(results.violations).toEqual([]);
+      }
     }
   );
 }

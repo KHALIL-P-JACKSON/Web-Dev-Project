@@ -96,6 +96,7 @@ public/*
 !public/projects/
 !public/photos/
 !public/favicon.svg
+!public/khalil-jackson-resume.pdf
 
 # Storybook build outputs
 .out

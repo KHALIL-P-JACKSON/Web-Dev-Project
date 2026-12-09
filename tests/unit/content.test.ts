@@ -6,6 +6,7 @@ import { projects } from '../../src/data/projects';
 import {
   currentBuild,
   fieldPhotos,
+  presentationPhotos,
   milestones,
   portrait,
 } from '../../src/data/portfolio';
@@ -16,6 +17,7 @@ describe('portfolio content contracts', () => {
     const images = [
       portrait,
       ...fieldPhotos,
+      ...presentationPhotos,
       ...projects.flatMap((project) => [
         project.preview,
         ...(project.preview.screenshots ?? []),

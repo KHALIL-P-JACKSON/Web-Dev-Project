@@ -38,36 +38,63 @@ export const fieldPhotos = [
 export const currentBuild = {
   title: 'A portfolio that feels like me.',
   description:
-    'Bringing more personality to my corner of the web—with thoughtful motion, richer project stories, and a fresh look in light and dark.',
+    'Rebuilding this portfolio around a keyboard-friendly game menu and a project selector with screenshots.',
   technologies: ['React', 'TypeScript', 'Radix UI'],
-  repositoryUrl:
-    'https://github.com/KHALIL-P-JACKSON/Web-Dev-Project/tree/creative/site-pop',
+  repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Web-Dev-Project',
 };
 
-// Milestones use labels instead of dates until exact dates are supplied.
+export const resumeUrl = import.meta.env.BASE_URL + 'khalil-jackson-resume.pdf';
+
+export const presentationPhotos = [
+  {
+    image: 'photos/co-op-group.jpg',
+    title: 'The co-op team',
+    alt: 'Eight colleagues standing together in business attire for a group portrait.',
+  },
+  {
+    image: 'photos/co-op-presentation-overview.jpg',
+    title: 'Presenting the work',
+    alt: 'Khalil standing beside projected slides at the front of a meeting room.',
+  },
+  {
+    image: 'photos/co-op-presentation-room.jpg',
+    title: 'In the meeting room',
+    alt: 'Khalil speaking in front of a projection screen, seen between two seated attendees.',
+  },
+  {
+    image: 'photos/co-op-presentation-slides.jpg',
+    title: 'Walking through the slides',
+    alt: 'Khalil pointing toward his slides during the presentation.',
+  },
+  {
+    image: 'photos/co-op-presentation-speaker.jpg',
+    title: 'At the front of the room',
+    alt: 'Khalil in a navy jacket and yellow tie holding a presentation remote.',
+  },
+];
+
 export const milestones = [
   {
-    id: 'education',
-    label: 'The foundation',
-    title: 'Kennesaw State University',
-    role: 'Information Technology · Honors Scholar',
-    description:
-      'Building a foundation in technology, problem-solving, and human-centered design.',
+    id: 'co-op-ii',
+    role: 'Co-op II, Software Engineer',
+    dates: 'August – December 2026',
+    employer: 'Chick-fil-A Support Center',
+    work: [
+      'Redesigned beverage and dessert selection in Jetpack Compose for an Android point-of-sale app running on 13,000+ active devices. A full-width grid replaced long lists and made options easier to read at larger font sizes.',
+      'Reworked offline checkout so staff could retry payment in one step when connectivity returned and review adjusted totals before submitting an order.',
+      'Added 469 Kotlin/JUnit regression tests for ordering, payments and connectivity. Reported code coverage rose from 68.1% to 71.5%.',
+      'Built a Claude Code workflow to prioritize high-risk functions for testing. Mutation testing confirmed that the order customization suite caught all 15 deliberately introduced faults.',
+    ],
   },
   {
-    id: 'leadership',
-    label: 'The people side',
-    title: 'Learning to lead',
-    role: 'Chick-fil-A Area Supervisor · Clayton County CTAE MC',
-    description:
-      'Leading teams and taking the stage taught me to listen, communicate clearly, and stay adaptable.',
-  },
-  {
-    id: 'engineering',
-    label: 'Where I am now',
-    title: 'Building at Chick-fil-A',
-    role: 'Software Developer Co-op',
-    description:
-      'Bringing that same care for people into scalable software and intuitive digital experiences.',
+    id: 'co-op-i',
+    role: 'Co-op I, Systems Analyst – Software Engineer',
+    dates: 'January – May 2026',
+    employer: 'Chick-fil-A Support Center',
+    work: [
+      'Built automated back-end systems on AWS with mentorship from senior developers.',
+      'Used Python, regular expressions, JSON and React to develop internal staff tools.',
+      'Worked with other departments to automate manual tasks and used Scrum to plan development work.',
+    ],
   },
 ];

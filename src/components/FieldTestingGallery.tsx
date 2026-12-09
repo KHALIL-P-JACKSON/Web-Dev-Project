@@ -1,60 +1,51 @@
-import ArrowIcon from './ArrowIcon';
 import Reveal from './Reveal';
-import { fieldPhotos } from '../data/portfolio';
+import { fieldPhotos, presentationPhotos } from '../data/portfolio';
 
-function FieldTestingGallery() {
-  return (
-    <section className="field-gallery" aria-labelledby="field-gallery-heading">
+const galleries = [
+  { title: 'Co-op presentation', photos: presentationPhotos },
+  { title: 'Field testing at Chick-fil-A', photos: fieldPhotos },
+];
+export default function FieldTestingGallery() {
+  return galleries.map((gallery) => (
+    <section
+      key={gallery.title}
+      className="field-gallery"
+      aria-label={gallery.title}
+    >
       <Reveal className="field-gallery-heading">
-        <div>
-          <p className="eyebrow">Behind the work / Chick-fil-A</p>
-          <h3 id="field-gallery-heading">
-            From the screen
-            <br />
-            to the <em>field.</em>
-          </h3>
-        </div>
-        <p>
-          Part of building software is seeing it in action. A look at field
-          testing alongside the restaurant team at Chick-fil-A.
-        </p>
+        <h2>{gallery.title}</h2>
       </Reveal>
       <div className="field-photo-grid">
-        {fieldPhotos.map((photo) => {
-          const url = `${import.meta.env.BASE_URL}${photo.image}`;
+        {gallery.photos.map((photo) => {
+          const url = import.meta.env.BASE_URL + photo.image;
           return (
-            <Reveal key={photo.image}>
-              <figure className="field-photo">
-                <a
-                  className="field-photo-link"
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View full photo: ${photo.title} (opens in a new tab)`}
-                >
-                  <img
-                    src={url}
-                    alt={photo.alt}
-                    width="853"
-                    height="1280"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="field-photo-open" aria-hidden="true">
-                    <ArrowIcon />
-                  </span>
-                </a>
-                <figcaption>
-                  <h4>{photo.title}</h4>
+            <figure key={photo.image} className="field-photo">
+              <a
+                className="field-photo-link"
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open full photo: ${photo.title}`}
+              >
+                <img
+                  src={url}
+                  alt={photo.alt}
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <h3>{photo.title}</h3>
+                {'caption' in photo && typeof photo.caption === 'string' && (
                   <p>{photo.caption}</p>
-                </figcaption>
-              </figure>
-            </Reveal>
+                )}
+              </figcaption>
+            </figure>
           );
         })}
       </div>
     </section>
-  );
+  ));
 }
-
-export default FieldTestingGallery;
