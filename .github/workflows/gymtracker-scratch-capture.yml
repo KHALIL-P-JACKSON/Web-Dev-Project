@@ -1,0 +1,51 @@
+name: Capture GymTracker Android screenshot
+on:
+  push:
+    branches: [scratch/gymtracker-android-capture]
+    paths: ['.github/workflows/gymtracker-scratch-capture.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build the pinned public Android source
+        shell: bash
+        run: |
+          git init android-source
+          cd android-source
+          git remote add origin https://github.com/KHALIL-P-JACKSON/Gym-app-andriod.git
+          git fetch --depth 1 origin 09a73ae25f29ee237a5a7675eadc8804ca8f76e1
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 09a73ae25f29ee237a5a7675eadc8804ca8f76e1
+          sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
+          ./gradlew --no-daemon assembleDebug
+      - name: Enable the runner emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capture the app with a fresh Pixel 6
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            adb install android-source/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -W -n com.gymtracker.android/.MainActivity
+            adb shell uiautomator dump /sdcard/gymtracker-window.xml
+            adb exec-out screencap -p > gymtracker-android-home.png
+            test -s gymtracker-android-home.png
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gymtracker-android-screenshot
+          path: gymtracker-android-home.png
+          if-no-files-found: error
+          retention-days: 1
