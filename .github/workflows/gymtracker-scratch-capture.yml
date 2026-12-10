@@ -14,6 +14,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: platform-tools platforms;android-35 build-tools;35.0.0
+          log-accepted-android-sdk-licenses: false
       - name: Build the pinned public Android source
         shell: bash
         run: |
@@ -23,7 +27,6 @@ jobs:
           git fetch --depth 1 origin 09a73ae25f29ee237a5a7675eadc8804ca8f76e1
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = 09a73ae25f29ee237a5a7675eadc8804ca8f76e1
-          sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'
           ./gradlew --no-daemon assembleDebug
       - name: Enable the runner emulator acceleration
         run: |
