@@ -1,7 +1,8 @@
-import { useEffect, useRef, type KeyboardEvent } from 'react';
+import type { KeyboardEvent } from 'react';
 import { portrait, resumeUrl } from '../data/portfolio';
 
 function navigateMenu(event: KeyboardEvent<HTMLElement>) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const links = Array.from(event.currentTarget.querySelectorAll('a'));
   const index = links.indexOf(document.activeElement as HTMLAnchorElement);
   if (index < 0) return;
@@ -14,23 +15,6 @@ function navigateMenu(event: KeyboardEvent<HTMLElement>) {
 }
 
 function HeroSection() {
-  const menuRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    function enterMenu(event: globalThis.KeyboardEvent) {
-      if (
-        event.target !== document.body &&
-        event.target !== document.querySelector('main')
-      )
-        return;
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-      const links = menuRef.current?.querySelectorAll('a');
-      if (!links?.length) return;
-      event.preventDefault();
-      links[event.key === 'ArrowUp' ? links.length - 1 : 0].focus();
-    }
-    window.addEventListener('keydown', enterMenu);
-    return () => window.removeEventListener('keydown', enterMenu);
-  }, []);
   return (
     <section className="menu-home" aria-labelledby="hero-heading">
       <div className="wordmark">
@@ -38,7 +22,6 @@ function HeroSection() {
         <p>Portfolio Edition</p>
       </div>
       <nav
-        ref={menuRef}
         className="main-menu"
         aria-label="Main navigation"
         onKeyDown={navigateMenu}

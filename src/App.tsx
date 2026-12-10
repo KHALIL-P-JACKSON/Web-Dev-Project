@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { useColorMode } from './hooks/useColorMode';
 import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
+import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
 import { portrait } from './data/portfolio';
@@ -20,14 +20,18 @@ function readScreen() {
   }
 }
 
+function subscribeToScreenChange(onScreenChange: () => void) {
+  window.addEventListener('hashchange', onScreenChange);
+  return () => window.removeEventListener('hashchange', onScreenChange);
+}
+
 function App() {
-  const [screen, setScreen] = useState(readScreen);
+  const screen = useSyncExternalStore(subscribeToScreenChange, readScreen);
   const mainRef = useRef<HTMLElement>(null);
   const previousScreenRef = useRef(screen);
   const { colorMode, toggleColorMode } = useColorMode();
   const home = screen === 'Home';
   useEffect(() => {
-    const navigate = () => setScreen(readScreen());
     const goBack = (event: KeyboardEvent) => {
       if (
         event.key === 'Escape' &&
@@ -36,12 +40,8 @@ function App() {
       )
         window.location.hash = 'Home';
     };
-    window.addEventListener('hashchange', navigate);
     window.addEventListener('keydown', goBack);
-    return () => {
-      window.removeEventListener('hashchange', navigate);
-      window.removeEventListener('keydown', goBack);
-    };
+    return () => window.removeEventListener('keydown', goBack);
   }, []);
   useEffect(() => {
     if (previousScreenRef.current === screen) return;
@@ -107,7 +107,7 @@ function App() {
             {screen === 'Projects' ? (
               <ProjectsSection />
             ) : screen === 'Experience' ? (
-              <AboutSection />
+              <ExperienceSection />
             ) : (
               <ContactSection />
             )}

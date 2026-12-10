@@ -4,7 +4,6 @@ import { resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { projects, type ProjectDetails } from '../../src/data/projects';
 import {
-  currentBuild,
   fieldPhotos,
   presentationPhotos,
   milestones,
@@ -55,14 +54,11 @@ describe('portfolio content contracts', () => {
     }
   });
 
-  it('uses complete HTTPS URLs for project and current-build destinations', () => {
-    const destinations = [
-      currentBuild.repositoryUrl,
-      ...projectDetails.flatMap((project) => [
-        project.repositoryUrl,
-        ...(project.websiteUrl ? [project.websiteUrl] : []),
-      ]),
-    ];
+  it('uses complete HTTPS URLs for project destinations', () => {
+    const destinations = projectDetails.flatMap((project) => [
+      project.repositoryUrl,
+      ...(project.websiteUrl ? [project.websiteUrl] : []),
+    ]);
     for (const destination of destinations) {
       const url = new URL(destination);
       expect(url.protocol).toBe('https:');

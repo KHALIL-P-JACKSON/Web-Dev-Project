@@ -63,13 +63,12 @@ test('supports skip-link keyboard navigation and section anchors', async ({
   ).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  await page.keyboard.press('ArrowDown');
   const projects = page.getByRole('link', { name: 'Projects', exact: true });
   const experience = page.getByRole('link', {
     name: 'Work & Experience',
     exact: true,
   });
-  await expect(experience).toBeFocused();
+  await experience.focus();
   await page.keyboard.press('ArrowDown');
   await expect(projects).toBeFocused();
   await page.keyboard.press('ArrowUp');
@@ -288,26 +287,54 @@ test('keeps controls and screenshots inside the viewport', async ({
   }
 });
 
-test('reveals content on scroll and immediately honors reduced motion', async ({
+test('preserves scrolling keys outside the homepage menu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto('./');
+  const profile = page.getByRole('region', { name: 'About me' });
+  await profile.waitFor();
+  const initialScroll = await page.evaluate(() => {
+    window.scrollTo(0, 100);
+    return window.scrollY;
+  });
+
+  await page.keyboard.press('ArrowDown');
+
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(initialScroll);
+  await expect(
+    page.getByRole('link', { name: 'Work & Experience', exact: true })
+  ).not.toBeFocused();
+});
+
+test('reads the latest hash when the app starts listening for navigation', async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    window.addEventListener = new Proxy(window.addEventListener, {
+      apply(addEventListener, receiver, args) {
+        if (args[0] === 'hashchange') {
+          // Simulate a hash change just before React can receive its event.
+          window.history.replaceState(null, '', '#Experience');
+        }
+        return Reflect.apply(addEventListener, receiver, args);
+      },
+    });
+  });
+  await page.goto('./');
+  await expect(page).toHaveURL(/#Experience$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Work & Experience' })
+  ).toBeVisible();
+});
+
+test('opens the experience screen from the legacy About link', async ({
+  page,
+}) => {
   await page.goto('./#About');
-  const reveal = page.locator('.field-gallery-heading').first();
-  await reveal.scrollIntoViewIfNeeded();
-  await expect(reveal).not.toHaveClass(/reveal-pending/);
-  await expect(reveal).toHaveCSS('opacity', '1');
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('.reveal-pending')).toHaveCount(0);
-  await page.goto('./#Projects');
-  await page
-    .getByRole('button', { name: /^GymTracker iOS & Android apps$/ })
-    .click();
-  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
-  await expect(page.locator('.phone-screenshot')).toHaveCSS(
-    'transition-duration',
-    '0s'
-  );
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Work & Experience' })
+  ).toBeVisible();
 });
 
 for (const mode of ['light', 'dark'] as const) {

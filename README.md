@@ -1,58 +1,36 @@
-# Web-Dev-Project
+# Khalil Jackson’s portfolio
 
-Hey this is my web development project for Kennesaw State univeristy.
-This file contains HTML, CSS, and Javascript to make a functional website.
+This React and TypeScript portfolio uses a Minecraft-inspired title screen. The main menu opens Work & Experience, Projects, or Contact. The home screen also includes a short bio and highlights.
 
-Take a look around! Thank you!
+## Run locally
 
-## Creativity branch
+Use the latest Node.js 22 or 24 LTS release.
 
-`creative/site-pop` starts from `develop` and contains the portfolio design update:
+```sh
+npm ci
+npm run dev
+```
 
-- Signature hero with a custom KJ mark, portrait framing, and mint glow.
-- Featured D’Luxe Beauty showcase and an iPhone-style GymTracker preview.
-- Scroll reveals, button motion, and project-image hover effects that respect reduced motion.
-- Career milestones connecting education, leadership, and software development.
-- A “Currently building” card.
-- Light/dark themes that follow the system initially and remember a visitor’s selection.
+Open the Vite URL at `/Web-Dev-Project/`. Vite uses that base path locally and on GitHub Pages.
 
-## Adding new pictures
+## Find and update content
 
-Put new photos in `public/photos/` and project images in `public/projects/`. Paths in the data files are relative to `public/`; the components add the GitHub Pages base path automatically.
+| Content                                                    | Location                         |
+| ---------------------------------------------------------- | -------------------------------- |
+| Home menu, bio, and highlights                             | `src/components/HeroSection.tsx` |
+| Screen navigation, header, and footer                      | `src/App.tsx`                    |
+| Engineering roles, headshot, and experience gallery photos | `src/data/portfolio.ts`          |
+| Project descriptions, links, and previews                  | `src/data/projects.ts`           |
+| Styles                                                     | `src/design.css`                 |
 
-- **Portrait:** edit `portrait.image`, `portrait.alt`, `portrait.position`, `portrait.width`, and `portrait.height` in `src/data/portfolio.ts`. The position controls the crop; the headshot uses `50% 40%`.
-- **Field-testing gallery:** edit `fieldPhotos` in `src/data/portfolio.ts`. Each photo has an image path, alt text, title, and caption; the full original opens when selected.
-- **Project previews:** edit `preview.image` and `preview.alt` in `src/data/projects.ts`.
-- **GymTracker screenshots:** edit `preview.screenshots` in `src/data/projects.ts`. Each screen has an `id`, `label`, image path, alt text, and intrinsic width/height. Visitors can switch between Home, Workout, and Plan and open the selected original at full size. Screenshots include the iPhone status bar, so the preview does not add a second notch or home indicator.
-- **Current project and career milestones:** edit `currentBuild` and `milestones` in `src/data/portfolio.ts`.
+Place photos in `public/photos/` and project previews in `public/projects/`. Image paths in the data are relative to `public/`. Include descriptive alt text. The GymTracker iOS screenshots live in the iOS entry’s `preview.screenshots` array under `editions`. Replace `public/khalil-jackson-resume.pdf` to update both résumé links.
 
-Use compressed JPEG/WebP for photos. Keep descriptive alt text with each new image.
+## Checks and deployment
 
-## Development
+Run `npm run lint`, `npm run format:check`, and `npm run build`. The build type-checks the site and its tests. The `typescript-native` alias provides the compiler used by the build, while `typescript-eslint` uses the standard TypeScript package.
 
-Run `npm ci`, then `npm run dev`. The local URL uses `/Web-Dev-Project/` to match GitHub Pages.
+Install Playwright’s browsers once with `npx playwright install chromium firefox webkit`. Run `npm test` for the unit and browser suites. The browser tests build the current source locally and start a dedicated preview on port 4174. They exercise Chromium, Firefox, and mobile Safari.
 
-Checks: `npm run lint`, `npm run format:check`, and `npm run build` (includes TypeScript checking for the site and tests).
+Site CI builds one production artifact and uses it in all three browser jobs. After the reliability gate succeeds on a push to `main`, the GitHub Pages workflow deploys that artifact. Browser reports and failure traces are available as CI artifacts.
 
-## Reliability tests
-
-- `npm run test:unit` checks system/saved themes, blocked browser storage, animation fallbacks, observer cleanup, and the content/asset manifest.
-- Run `npx playwright install --with-deps chromium firefox webkit` once, then `npm run test:e2e`. The suite starts a production build at `/Web-Dev-Project/` and tests Chrome, Firefox, and mobile Safari.
-- Browser checks cover navigation, skip links, all configured images, theme persistence, screenshot selection and keyboard controls, full-size photo/resume links, responsive layouts, reduced motion, JavaScript errors, and automated WCAG A/AA accessibility checks in both themes. Automated accessibility checks complement manual keyboard and visual review.
-- `npm test` runs both suites; `npm run test:unit:watch` and `npm run test:e2e:ui` are available during development. Browser reports and failure traces are saved as CI artifacts.
-
-The `Site CI` workflow runs quality checks, unit tests, and all three browser projects. Its final **Reliability gate** fails if any dependency fails, is skipped, or is canceled. Configure that GitHub Actions check as required for **both `develop` and `main`**, with branches required to be up to date before merge. Workflow YAML alone cannot enforce branch protection; the rule must be active in GitHub repository settings.
-
-CodeRabbit is configured to review non-draft PRs targeting `develop` and `main`. If its service skips automatic review, comment `@coderabbitai review` on the PR. A green status accompanying a skipped review is not a completed review: confirm the latest commit was reviewed and address the findings before merging. GitHub Pages deploys the production artifact from a successful `Site CI` push run on `main`, so failed CI cannot publish the site.
-
-## Development checks
-
-Run `npm ci`, then `npm run lint`, `npm run format:check`, and `npm run build`.
-The build runs `npm run typecheck` before bundling the site.
-
-Type-checking uses TypeScript 7 through the `typescript-native` npm alias.
-The regular `typescript` dependency stays on TypeScript 6 because
-`typescript-eslint` needs its supported JavaScript API for linting. Use
-`npm run typecheck` to select the TypeScript 7 compiler explicitly.
-
-React linting uses `@eslint-react/eslint-plugin`, which supports ESLint 10.
+Require the Reliability gate on pull requests into `develop` and `main` through GitHub branch protection. If CodeRabbit skips a review, request one with `@coderabbitai review` and check that it reviewed the latest commit before merging.

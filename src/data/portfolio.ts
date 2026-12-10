@@ -7,7 +7,14 @@ export const portrait = {
   height: 800,
 };
 
-export const fieldPhotos = [
+interface ExperiencePhoto {
+  image: string;
+  title: string;
+  alt: string;
+  caption?: string;
+}
+
+export const fieldPhotos: ExperiencePhoto[] = [
   {
     image: 'photos/chick-fil-a-software-testing.jpg',
     alt: 'Khalil Jackson checking a tablet while a Chick-fil-A team member serves a drive-thru guest',
@@ -35,17 +42,9 @@ export const fieldPhotos = [
   },
 ];
 
-export const currentBuild = {
-  title: 'A portfolio that feels like me.',
-  description:
-    'Rebuilding this portfolio around a keyboard-friendly game menu and a project selector with screenshots.',
-  technologies: ['React', 'TypeScript', 'Radix UI'],
-  repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Web-Dev-Project',
-};
-
 export const resumeUrl = import.meta.env.BASE_URL + 'khalil-jackson-resume.pdf';
 
-export const presentationPhotos = [
+export const presentationPhotos: ExperiencePhoto[] = [
   {
     image: 'photos/co-op-group.jpg',
     title: 'The co-op team',

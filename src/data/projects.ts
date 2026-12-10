@@ -13,6 +13,7 @@ export interface ProjectDetails {
   highlights: string[];
   repositoryUrl: string;
   websiteUrl?: string;
+  buildNote?: string;
   preview: {
     image: string;
     alt: string;
@@ -69,6 +70,8 @@ export const projects: Project[] = [
     ],
     repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Web-Dev-Project',
     websiteUrl: 'https://khalil-p-jackson.github.io/Web-Dev-Project/',
+    buildNote:
+      'Rebuilding this portfolio around a keyboard-friendly game menu and a project selector with screenshots.',
     preview: {
       image: 'projects/portfolio.jpg',
       alt: 'Khalil Jackson’s portfolio homepage with introduction and profile photo',

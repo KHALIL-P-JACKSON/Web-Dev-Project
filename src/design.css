@@ -608,8 +608,8 @@ kbd {
 .field-gallery {
   margin: 30px 0 0;
 }
-.field-gallery-heading p {
-  margin: 7px 0 16px;
+.field-gallery-heading {
+  margin-bottom: 16px;
 }
 .field-photo-grid {
   display: grid;
@@ -626,10 +626,7 @@ kbd {
 .field-photo-link {
   display: block;
 }
-.field-photo-open {
-  display: none;
-}
-.field-photo h4 {
+.field-photo h3 {
   margin: 10px 0 5px;
   font-size: 19px;
 }
@@ -771,20 +768,6 @@ kbd {
     transition: none !important;
   }
 }
-.field-gallery-heading {
-  margin-bottom: 16px;
-}
-.field-photo h3 {
-  margin: 10px 0 5px;
-  font-size: 19px;
-}
-.field-gallery[aria-label='Co-op presentation'] .field-photo-grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.field-gallery[aria-label='Co-op presentation'] .field-photo:first-child {
-  grid-row: span 2;
-  grid-column: span 3;
-}
 .experience-list .job-dates {
   font: 16px var(--pixel);
   color: var(--lime);
@@ -797,22 +780,18 @@ kbd {
   margin-top: 7px;
 }
 @media (min-width: 701px) {
-  .field-gallery[aria-label='Co-op presentation'] .field-photo-grid {
+  .field-gallery--presentation .field-photo-grid {
     grid-template-columns: 2fr 1fr 1fr;
   }
-  .field-gallery[aria-label='Co-op presentation'] .field-photo:first-child {
-    grid-column: auto;
+  .field-gallery--presentation .field-photo:first-child {
+    grid-row: span 2;
   }
 }
 @media (max-width: 700px) {
-  .field-gallery[aria-label='Co-op presentation'] .field-photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .field-gallery--presentation .field-photo:first-child {
+    grid-column: 1 / -1;
   }
-  .field-gallery[aria-label='Co-op presentation'] .field-photo:first-child {
-    grid-row: auto;
-    grid-column: 1/-1;
-  }
-  .field-gallery[aria-label='Co-op presentation'] .field-photo:first-child img {
+  .field-gallery--presentation .field-photo:first-child img {
     width: auto;
     max-width: 100%;
     max-height: 420px;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Project } from '../data/projects';
 import AppScreenshotPreview from './AppScreenshotPreview';
-import { currentBuild } from '../data/portfolio';
+
 function ProjectCard({ project }: { project: Project }) {
   const [selectedEditionId, setSelectedEditionId] = useState<string>();
   const editions = 'editions' in project ? project.editions : undefined;
@@ -59,9 +59,9 @@ function ProjectCard({ project }: { project: Project }) {
           <li key={line}>{line}</li>
         ))}
       </ul>
-      {project.id === 'portfolio' && (
+      {details.buildNote && (
         <p className="build-note">
-          <strong>Currently building</strong> {currentBuild.description}
+          <strong>Currently building</strong> {details.buildNote}
         </p>
       )}
       <div className="actions">

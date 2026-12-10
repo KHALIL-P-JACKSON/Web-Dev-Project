@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const baseURL = 'http://127.0.0.1:4173/Web-Dev-Project/';
+const previewPort = 4174;
+const baseURL = `http://127.0.0.1:${previewPort}/Web-Dev-Project/`;
+const serveBuild = `npm run preview -- --host 127.0.0.1 --port ${previewPort} --strictPort`;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -23,9 +25,11 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      'npm run build && npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+      process.env.PLAYWRIGHT_USE_BUILD_ARTIFACT === '1'
+        ? serveBuild
+        : `npm run build && ${serveBuild}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });
