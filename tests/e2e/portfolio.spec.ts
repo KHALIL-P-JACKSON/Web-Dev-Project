@@ -10,6 +10,11 @@ test('loads the production page and all visible images under the Pages base path
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     /Khalil/i
   );
+  const profile = page.getByRole('region', { name: 'About me' });
+  await expect(
+    profile.getByRole('img', { name: /Khalil Jackson/ })
+  ).toBeVisible();
+  await expect(profile).toContainText('Kennesaw State University');
   async function checkImages() {
     for (const image of await page.locator('img').all()) {
       await image.scrollIntoViewIfNeeded();
@@ -55,15 +60,19 @@ test('supports skip-link keyboard navigation and section anchors', async ({
   await expect(page.locator('main')).toBeFocused();
   await page.keyboard.press('ArrowDown');
   const projects = page.getByRole('link', { name: 'Projects', exact: true });
-  await expect(projects).toBeFocused();
+  const experience = page.getByRole('link', {
+    name: 'Work & Experience',
+    exact: true,
+  });
+  await expect(experience).toBeFocused();
   await page.keyboard.press('ArrowDown');
+  await expect(projects).toBeFocused();
+  await page.keyboard.press('ArrowUp');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#Experience$/);
   await expect(page.locator('main')).toBeFocused();
   await page.keyboard.press('Escape');
-  await expect(
-    page.getByRole('link', { name: 'Work & Experience', exact: true })
-  ).toBeFocused();
+  await expect(experience).toBeFocused();
   await projects.click();
   await expect(page).toHaveURL(/#Projects$/);
   await page.goBack();

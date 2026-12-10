@@ -1,5 +1,5 @@
-import { resumeUrl } from '../data/portfolio';
 import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { portrait, resumeUrl } from '../data/portfolio';
 
 function navigateMenu(event: KeyboardEvent<HTMLElement>) {
   const links = Array.from(event.currentTarget.querySelectorAll('a'));
@@ -37,17 +37,35 @@ function HeroSection() {
         <h1 id="hero-heading">KHALIL JACKSON</h1>
         <p>Portfolio Edition</p>
       </div>
+      <section className="home-profile" aria-labelledby="home-profile-heading">
+        <img
+          src={import.meta.env.BASE_URL + portrait.image}
+          alt={portrait.alt}
+          width={portrait.width}
+          height={portrait.height}
+          style={{ objectPosition: portrait.position }}
+        />
+        <div>
+          <h2 id="home-profile-heading">About me</h2>
+          <p>
+            I’m a software engineer in Atlanta and an Information Technology
+            Honors Scholar at Kennesaw State University. At Chick-fil-A’s
+            Support Center, I worked on Android point-of-sale software and built
+            internal tools and automations.
+          </p>
+        </div>
+      </section>
       <nav
         ref={menuRef}
         className="main-menu"
         aria-label="Main navigation"
         onKeyDown={navigateMenu}
       >
-        <a className="menu-button primary-choice" href="#Projects">
-          Projects
-        </a>
-        <a className="menu-button" href="#Experience">
+        <a className="menu-button primary-choice" href="#Experience">
           Work &amp; Experience
+        </a>
+        <a className="menu-button" href="#Projects">
+          Projects
         </a>
         <a className="menu-button" href="#Contact">
           Get in Touch

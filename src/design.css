@@ -198,10 +198,10 @@ main:focus {
 .menu-home {
   text-align: center;
   width: 100%;
-  padding: clamp(25px, 5vh, 72px) 20px clamp(36px, 8vh, 90px);
+  padding: clamp(24px, 4vh, 52px) 20px clamp(28px, 5vh, 60px);
 }
 .wordmark {
-  margin: 0 auto clamp(38px, 7vh, 72px);
+  margin: 0 auto clamp(24px, 4vh, 44px);
   width: fit-content;
 }
 .wordmark h1 {
@@ -228,6 +228,38 @@ main:focus {
   margin: 18px 0 0 0.26em;
   color: #f6f5dc;
   text-shadow: 2px 2px #293424;
+}
+.home-profile {
+  width: min(100%, 600px);
+  display: grid;
+  grid-template-columns: clamp(58px, 12vw, 100px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 3vw, 22px);
+  margin: 0 auto 22px;
+  padding: clamp(12px, 2.3vw, 20px);
+  background: var(--panel);
+  border: 2px solid var(--button-ink);
+  box-shadow:
+    inset 2px 2px var(--edge),
+    inset -2px -2px var(--low);
+  text-align: left;
+}
+.home-profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--edge);
+}
+.home-profile h2 {
+  font-size: clamp(20px, 3vw, 27px);
+  margin-bottom: 6px;
+}
+.home-profile p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 .main-menu {
   width: min(100%, 432px);
