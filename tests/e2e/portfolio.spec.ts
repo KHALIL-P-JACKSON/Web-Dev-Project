@@ -143,7 +143,24 @@ test('switches real GymTracker screens with mouse and keyboard and opens the ori
   });
   await android.click();
   await expect(android).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByAltText(/green launcher icon/)).toBeVisible();
+  const androidHome = page.getByRole('img', {
+    name: /GymTracker Android home screen/,
+  });
+  await expect(androidHome).toBeVisible();
+  await expect(androidHome).toHaveAttribute(
+    'src',
+    '/Web-Dev-Project/projects/gymtracker-android-home.png'
+  );
+  await expect
+    .poll(() =>
+      androidHome.evaluate(
+        (image: HTMLImageElement) =>
+          image.complete &&
+          image.naturalWidth === 1080 &&
+          image.naturalHeight === 2400
+      )
+    )
+    .toBe(true);
   await expect(code).toHaveAttribute(
     'href',
     'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod'

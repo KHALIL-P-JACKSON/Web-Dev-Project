@@ -101,6 +101,16 @@ export const projects: Project[] = [
           image: 'projects/gymtracker-android.png',
           alt: 'GymTracker Android’s green launcher icon with a white barbell',
           kind: 'app',
+          screenshots: [
+            {
+              id: 'android-home',
+              label: 'Android home',
+              image: 'projects/gymtracker-android-home.png',
+              alt: 'GymTracker Android home screen with Start Workout, workout totals, and the Strength Progress panel',
+              width: 1080,
+              height: 2400,
+            },
+          ],
         },
       },
       {
