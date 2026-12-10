@@ -45,7 +45,7 @@ test('loads the production page and all visible images under the Pages base path
     await checkImages();
   }
   await page.goto('./#Experience');
-  await expect(page.locator('.field-photo')).toHaveCount(9);
+  await expect(page.locator('.field-photo-link')).toHaveCount(9);
   await checkImages();
   const favicon = await request.get('favicon.svg');
   expect(favicon.ok()).toBe(true);
@@ -191,6 +191,12 @@ test('opens original field photos and resume without broken paths', async ({
 }) => {
   await page.goto('./');
   await page.getByRole('link', { name: 'Work & Experience' }).click();
+  for (const title of ['Co-op presentation', 'Field testing at Chick-fil-A']) {
+    const gallery = page.getByRole('region', { name: title, exact: true });
+    const sharedFigure = gallery.locator('.field-photo-group');
+    await expect(sharedFigure.getByRole('img')).toHaveCount(4);
+    await expect(sharedFigure.locator('figcaption')).toHaveCount(1);
+  }
   const links = page.locator('.field-photo-link, .resume-preview');
   await expect(links).toHaveCount(10);
   for (const link of await links.all()) {

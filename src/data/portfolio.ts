@@ -7,11 +7,10 @@ export const portrait = {
   height: 800,
 };
 
-interface ExperiencePhoto {
+export interface ExperiencePhoto {
   image: string;
   title: string;
   alt: string;
-  caption?: string;
 }
 
 export const fieldPhotos: ExperiencePhoto[] = [
@@ -19,37 +18,33 @@ export const fieldPhotos: ExperiencePhoto[] = [
     image: 'photos/chick-fil-a-software-testing.jpg',
     alt: 'Khalil Jackson checking a tablet while a Chick-fil-A team member serves a drive-thru guest',
     title: 'Testing in the drive-thru',
-    caption: 'Checking software in the environment where it’s used.',
   },
   {
     image: 'photos/chick-fil-a-drive-thru-testing.jpg',
     alt: 'Khalil Jackson and a colleague observing a Chick-fil-A drive-thru interaction with tablets in hand',
     title: 'Observing the workflow',
-    caption: 'Seeing how software fits into the restaurant’s day-to-day work.',
   },
   {
     image: 'photos/chick-fil-a-field-discussion.jpg',
     alt: 'Khalil Jackson discussing field testing with a Chick-fil-A colleague outside the restaurant',
     title: 'Comparing notes',
-    caption: 'Talking through observations with the team in the field.',
   },
   {
     image: 'photos/chick-fil-a-team-collaboration.jpg',
     alt: 'Khalil Jackson and a Chick-fil-A colleague collaborating with tablets near the drive-thru',
     title: 'Working with the team',
-    caption:
-      'Connecting the people building software with the people using it.',
   },
 ];
 
 export const resumeUrl = import.meta.env.BASE_URL + 'khalil-jackson-resume.pdf';
 
+export const coOpTeamPhoto: ExperiencePhoto = {
+  image: 'photos/co-op-group.jpg',
+  title: 'The co-op team',
+  alt: 'Eight colleagues standing together in business attire for a group portrait.',
+};
+
 export const presentationPhotos: ExperiencePhoto[] = [
-  {
-    image: 'photos/co-op-group.jpg',
-    title: 'The co-op team',
-    alt: 'Eight colleagues standing together in business attire for a group portrait.',
-  },
   {
     image: 'photos/co-op-presentation-overview.jpg',
     title: 'Presenting the work',
