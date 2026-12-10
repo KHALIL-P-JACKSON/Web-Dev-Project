@@ -66,7 +66,7 @@ export const projects: Project[] = [
     highlights: [
       'Switch between real GymTracker screens in the project showcase',
       'Open full-size field photos and the résumé from the experience section',
-      'Light and dark modes remember the visitor’s preference',
+      'Keyboard navigation through the project showcase',
     ],
     repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Web-Dev-Project',
     websiteUrl: 'https://khalil-p-jackson.github.io/Web-Dev-Project/',

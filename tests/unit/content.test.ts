@@ -1,4 +1,3 @@
-// @vitest-environment node
 import { statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';

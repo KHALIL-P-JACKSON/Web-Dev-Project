@@ -1,5 +1,4 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import { useColorMode } from './hooks/useColorMode';
 import HeroSection from './components/HeroSection';
 import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
@@ -29,7 +28,6 @@ function App() {
   const screen = useSyncExternalStore(subscribeToScreenChange, readScreen);
   const mainRef = useRef<HTMLElement>(null);
   const previousScreenRef = useRef(screen);
-  const { colorMode, toggleColorMode } = useColorMode();
   const home = screen === 'Home';
   useEffect(() => {
     const goBack = (event: KeyboardEvent) => {
@@ -86,15 +84,6 @@ function App() {
             <small>Software developer</small>
           </span>
         </a>
-        <button
-          type="button"
-          className="mode-control"
-          onClick={toggleColorMode}
-          aria-label={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`}
-        >
-          <span className={'sky-icon ' + colorMode} aria-hidden="true" />
-          {colorMode === 'dark' ? 'Night' : 'Day'}
-        </button>
       </header>
       <main ref={mainRef} tabIndex={-1} id="main-content">
         {home ? (

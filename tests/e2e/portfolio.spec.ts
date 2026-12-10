@@ -87,59 +87,16 @@ test('supports skip-link keyboard navigation and section anchors', async ({
   ).toHaveAttribute('href', 'mailto:Jacksonkhalil05@gmail.com');
 });
 
-test('remembers light and dark selections after reload', async ({ page }) => {
-  await page.goto('./');
-  for (const mode of ['dark', 'light']) {
-    await page
-      .getByRole('button', { name: 'Switch to ' + mode + ' mode' })
-      .click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', mode);
-    await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', mode);
-    await expect(
-      page.getByRole('button', {
-        name: 'Switch to ' + (mode === 'dark' ? 'light' : 'dark') + ' mode',
-      })
-    ).toBeVisible();
-  }
-});
-
-test('follows system preference and restores a saved override on a new visit', async ({
+test('uses Night with a light system preference and a saved Day preference', async ({
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('./');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await expect(
-    page.getByRole('button', { name: 'Switch to light mode' })
-  ).toBeVisible();
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.emulateMedia({ colorScheme: 'light' });
-  // Live media-event policy is checked with React act() in the unit suite.
-  // Reload checks saved preference against the new system setting after React mounts.
-  await page.reload();
-  await expect(
-    page.getByRole('button', { name: 'Switch to light mode' })
-  ).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-});
-
-test('works when local storage is unavailable', async ({ page }) => {
   await page.addInitScript(() => {
-    Storage.prototype.getItem = () => {
-      throw new Error('Storage blocked');
-    };
-    Storage.prototype.setItem = () => {
-      throw new Error('Storage blocked');
-    };
+    localStorage.setItem('kj-color-mode', 'light');
   });
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('header').getByRole('button')).toHaveCount(0);
 });
 
 test('switches real GymTracker screens with mouse and keyboard and opens the original', async ({
@@ -337,20 +294,12 @@ test('opens the experience screen from the legacy About link', async ({
   ).toBeVisible();
 });
 
-for (const mode of ['light', 'dark'] as const) {
-  test(
-    'has no automated WCAG A/AA violations in ' + mode + ' mode',
-    async ({ page }) => {
-      await page.goto('./');
-      if (mode === 'dark')
-        await page.getByRole('button', { name: 'Switch to dark mode' }).click();
-      for (const screen of ['Home', 'Projects', 'Experience', 'Contact']) {
-        await page.goto('./#' + screen);
-        const results = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-          .analyze();
-        expect(results.violations).toEqual([]);
-      }
-    }
-  );
-}
+test('has no automated WCAG A/AA violations in Night', async ({ page }) => {
+  for (const screen of ['Home', 'Projects', 'Experience', 'Contact']) {
+    await page.goto('./#' + screen);
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  }
+});

@@ -11,29 +11,21 @@
   font-display: swap;
 }
 :root {
+  color-scheme: dark;
   font-family: system-ui, sans-serif;
   color: #f3f1df;
   background: #233620;
   --pixel: Pixelify, monospace;
   --lime: #d9ee9f;
-  --panel: #243027;
-  --inset: #18221c;
-  --muted: #c4caba;
-  --edge: #68725c;
-  --stone: #676c61;
-  --top: #a0a496;
-  --low: #404538;
-  --green: #527635;
-  --button-ink: #10150e;
-}
-:root[data-theme='dark'] {
   --panel: #19231c;
   --inset: #101912;
   --muted: #bdc8b9;
+  --edge: #68725c;
   --stone: #50574d;
   --top: #858d80;
   --low: #32392f;
   --green: #41632b;
+  --button-ink: #10150e;
 }
 * {
   box-sizing: border-box;
@@ -108,16 +100,6 @@ h4 {
   mix-blend-mode: luminosity;
 }
 .world::after {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(17, 35, 18, 0.5),
-      rgba(43, 66, 27, 0.3) 46%,
-      rgba(22, 36, 16, 0.57)
-    ),
-    radial-gradient(ellipse at center, transparent 36%, rgba(11, 24, 14, 0.49));
-}
-[data-theme='dark'] .world::after {
   background: linear-gradient(170deg, #0b1c16c2, #1a2a21b8 48%, #07110bae);
 }
 .screen-bar,
@@ -151,41 +133,12 @@ h4 {
   font: 700 18px/1.1 var(--pixel);
 }
 .player small,
-.mode-control,
 .screen-footer,
 .key-hint {
   font: 400 15px/1.2 var(--pixel);
 }
 .player small {
   color: #ebf2df;
-}
-.mode-control {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  background: #243321d9;
-  border: 2px solid #889679;
-  color: white;
-  min-height: 40px;
-  padding: 0 13px;
-}
-.mode-control:hover {
-  border-color: white;
-}
-.sky-icon {
-  width: 12px;
-  height: 12px;
-  background: #ffe384;
-  box-shadow:
-    0 -7px 0 -4px #ffe384,
-    0 7px 0 -4px #ffe384,
-    7px 0 0 -4px #ffe384,
-    -7px 0 0 -4px #ffe384;
-}
-.sky-icon.dark {
-  background: transparent;
-  box-shadow: -3px 3px #e1e9d0;
 }
 .title-screen main {
   flex: 1;
