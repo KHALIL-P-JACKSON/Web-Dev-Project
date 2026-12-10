@@ -2,7 +2,7 @@
 import { statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { projects } from '../../src/data/projects';
+import { projects, type ProjectDetails } from '../../src/data/projects';
 import {
   currentBuild,
   fieldPhotos,
@@ -11,6 +11,10 @@ import {
   portrait,
 } from '../../src/data/portfolio';
 
+const projectDetails = projects.flatMap<ProjectDetails>((project) =>
+  'editions' in project ? project.editions : [project]
+);
+
 describe('portfolio content contracts', () => {
   it('ships every configured image with meaningful alt text', () => {
     const publicRoot = resolve('public');
@@ -18,7 +22,7 @@ describe('portfolio content contracts', () => {
       portrait,
       ...fieldPhotos,
       ...presentationPhotos,
-      ...projects.flatMap((project) => [
+      ...projectDetails.flatMap((project) => [
         project.preview,
         ...(project.preview.screenshots ?? []),
       ]),
@@ -38,7 +42,7 @@ describe('portfolio content contracts', () => {
     expect(new Set(milestones.map((milestone) => milestone.id)).size).toBe(
       milestones.length
     );
-    for (const project of projects) {
+    for (const project of projectDetails) {
       const screenshots = project.preview.screenshots ?? [];
       expect(new Set(screenshots.map((screen) => screen.id)).size).toBe(
         screenshots.length
@@ -54,7 +58,7 @@ describe('portfolio content contracts', () => {
   it('uses complete HTTPS URLs for project and current-build destinations', () => {
     const destinations = [
       currentBuild.repositoryUrl,
-      ...projects.flatMap((project) => [
+      ...projectDetails.flatMap((project) => [
         project.repositoryUrl,
         ...(project.websiteUrl ? [project.websiteUrl] : []),
       ]),

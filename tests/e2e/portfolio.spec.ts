@@ -29,7 +29,7 @@ test('loads the production page and all visible images under the Pages base path
   const choices = page
     .getByRole('group', { name: 'Projects', exact: true })
     .getByRole('button');
-  await expect(choices).toHaveCount(6);
+  await expect(choices).toHaveCount(4);
   for (const choice of await choices.all()) {
     await choice.click();
     await checkImages();
@@ -135,8 +135,42 @@ test('switches real GymTracker screens with mouse and keyboard and opens the ori
   await page.goto('./');
   await page.getByRole('link', { name: 'Projects', exact: true }).click();
   await page
-    .getByRole('button', { name: /^GymTracker Native iOS app$/ })
+    .getByRole('button', { name: /^GymTracker iOS & Android apps$/ })
     .click();
+  const editions = page.getByRole('group', { name: 'GymTracker editions' });
+  const code = page.getByRole('link', { name: 'View code' });
+  const ios = editions.getByRole('button', { name: 'iOS', exact: true });
+  await expect(ios).toHaveAttribute('aria-pressed', 'true');
+
+  const android = editions.getByRole('button', {
+    name: 'Android',
+    exact: true,
+  });
+  await android.click();
+  await expect(android).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByAltText(/green launcher icon/)).toBeVisible();
+  await expect(code).toHaveAttribute(
+    'href',
+    'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod'
+  );
+
+  const gf = editions.getByRole('button', { name: 'GF Edition', exact: true });
+  await gf.focus();
+  await page.keyboard.press('Enter');
+  await expect(gf).toBeFocused();
+  await expect(gf).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByAltText(/pink Android launcher icon/)).toBeVisible();
+  await expect(page.getByText(/Record a GPS route/)).toBeVisible();
+  await expect(code).toHaveAttribute(
+    'href',
+    'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod/tree/MyLove'
+  );
+
+  await ios.click();
+  await expect(code).toHaveAttribute(
+    'href',
+    'https://github.com/KHALIL-P-JACKSON/Gym-App'
+  );
   const group = page.getByRole('group', { name: 'GymTracker screenshots' });
   await expect(group.getByRole('button')).toHaveCount(3);
   await expect(
@@ -225,7 +259,7 @@ test('keeps controls and screenshots inside the viewport', async ({
       await page.goto('./#' + screen);
       if (screen === 'Projects')
         await page
-          .getByRole('button', { name: /^GymTracker Native iOS app$/ })
+          .getByRole('button', { name: /^GymTracker iOS & Android apps$/ })
           .click();
       const element = page.locator(selector).first();
       await element.scrollIntoViewIfNeeded();
@@ -254,7 +288,7 @@ test('reveals content on scroll and immediately honors reduced motion', async ({
   await expect(page.locator('.reveal-pending')).toHaveCount(0);
   await page.goto('./#Projects');
   await page
-    .getByRole('button', { name: /^GymTracker Native iOS app$/ })
+    .getByRole('button', { name: /^GymTracker iOS & Android apps$/ })
     .click();
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   await expect(page.locator('.phone-screenshot')).toHaveCSS(

@@ -7,16 +7,12 @@ export interface AppScreenshot {
   height: number;
 }
 
-export interface Project {
-  id: string;
-  title: string;
-  category: string;
+export interface ProjectDetails {
   description: string;
   technologies: string[];
   highlights: string[];
   repositoryUrl: string;
   websiteUrl?: string;
-  featured?: boolean;
   preview: {
     image: string;
     alt: string;
@@ -26,11 +22,21 @@ export interface Project {
   };
 }
 
+interface ProjectEdition extends ProjectDetails {
+  id: string;
+  label: string;
+}
+
+export type Project = {
+  id: string;
+  title: string;
+  category: string;
+} & (ProjectDetails | { editions: [ProjectEdition, ...ProjectEdition[]] });
+
 // Images are relative to public/; ProjectCard resolves the GitHub Pages base path.
 export const projects: Project[] = [
   {
     id: 'dluxe-beauty',
-    featured: true,
     title: 'D’Luxe Beauty',
     category: 'Business website',
     description:
@@ -72,47 +78,90 @@ export const projects: Project[] = [
   {
     id: 'gymtracker',
     title: 'GymTracker',
-    category: 'Native iOS app',
-    description:
-      'An offline iPhone workout log that autosaves unfinished sessions. Previous sets appear beside each exercise so you can pick up where you left off.',
-    technologies: ['SwiftUI', 'SwiftData', 'Swift Charts'],
-    highlights: [
-      'Resume a workout draft after closing and reopening the app',
-      'Load a preset split, build a custom plan, or backfill a past workout',
-      'Chart estimated one-rep max over time and export workout history to CSV',
+    category: 'iOS & Android apps',
+    editions: [
+      {
+        id: 'ios',
+        label: 'iOS',
+        description:
+          'An offline iPhone workout log that autosaves unfinished sessions. Previous sets appear beside each exercise so you can pick up where you left off.',
+        technologies: ['SwiftUI', 'SwiftData', 'Swift Charts'],
+        highlights: [
+          'Resume a workout draft after closing and reopening the app',
+          'Load a preset split, build a custom plan, or backfill a past workout',
+          'Chart estimated one-rep max over time and export workout history to CSV',
+        ],
+        repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Gym-App',
+        preview: {
+          image: 'projects/gymtracker-icon.png',
+          alt: 'GymTracker app icon',
+          kind: 'app',
+          screenshots: [
+            {
+              id: 'home',
+              label: 'Home',
+              image: 'projects/gymtracker-home.jpg',
+              alt: 'GymTracker Home screen with Start Workout, day streak, workout count, and volume summary',
+              width: 588,
+              height: 1280,
+            },
+            {
+              id: 'workout',
+              label: 'Workout',
+              image: 'projects/gymtracker-workout.jpg',
+              alt: 'GymTracker Workout screen with exercise search, custom exercises, and a chest exercise list',
+              width: 588,
+              height: 1280,
+            },
+            {
+              id: 'plan',
+              label: 'Plan',
+              image: 'projects/gymtracker-plan.jpg',
+              alt: 'GymTracker Plan screen showing Push Day, Pull Day, and Leg Day preset splits with Add to Workout buttons',
+              width: 588,
+              height: 1280,
+            },
+          ],
+        },
+      },
+      {
+        id: 'android',
+        label: 'Android',
+        description:
+          'A Kotlin port of the iPhone strength tracker. Log a workout offline, compare each exercise with your previous sets, and save completed sessions on the device.',
+        technologies: ['Kotlin', 'Jetpack Compose', 'Room', 'DataStore'],
+        highlights: [
+          'Start from 37 exercises and six preset splits, or create your own plan',
+          'Edit past workouts and compare estimated one-rep max over time',
+          'Switch between pounds and kilograms and share workout history as CSV',
+        ],
+        repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod',
+        preview: {
+          image: 'projects/gymtracker-android.png',
+          alt: 'GymTracker Android’s green launcher icon with a white barbell',
+          kind: 'app',
+        },
+      },
+      {
+        id: 'gf-edition',
+        label: 'GF Edition',
+        description:
+          'A pink edition of GymTracker that adds outdoor runs to the strength log. Record a GPS route with the screen locked, then revisit the route and splits in workout history.',
+        technologies: ['Kotlin', 'Jetpack Compose', 'Room', 'MapLibre'],
+        highlights: [
+          'Set a distance goal and hear spoken pace and distance updates',
+          'Review runs in miles or kilometers with a mapped route and splits',
+          'Recover interrupted runs with gaps marked and export run summaries to CSV',
+        ],
+        repositoryUrl:
+          'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod/tree/MyLove',
+        preview: {
+          image: 'projects/gymtracker-gf-edition.png',
+          alt: 'GF Edition’s pink Android launcher icon with a white barbell',
+          kind: 'app',
+        },
+      },
     ],
-    repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Gym-App',
-    preview: {
-      image: 'projects/gymtracker-icon.png',
-      alt: 'GymTracker app icon',
-      kind: 'app',
-      screenshots: [
-        {
-          id: 'home',
-          label: 'Home',
-          image: 'projects/gymtracker-home.jpg',
-          alt: 'GymTracker Home screen with Start Workout, day streak, workout count, and volume summary',
-          width: 588,
-          height: 1280,
-        },
-        {
-          id: 'workout',
-          label: 'Workout',
-          image: 'projects/gymtracker-workout.jpg',
-          alt: 'GymTracker Workout screen with exercise search, custom exercises, and a chest exercise list',
-          width: 588,
-          height: 1280,
-        },
-        {
-          id: 'plan',
-          label: 'Plan',
-          image: 'projects/gymtracker-plan.jpg',
-          alt: 'GymTracker Plan screen showing Push Day, Pull Day, and Leg Day preset splits with Add to Workout buttons',
-          width: 588,
-          height: 1280,
-        },
-      ],
-    },
   },
   {
     id: 'com-un',
@@ -132,45 +181,6 @@ export const projects: Project[] = [
       image: 'projects/com-un.jpg',
       alt: 'Com-un homepage with navigation for the community feed, internships, event map, and saved listings',
       kind: 'website',
-    },
-  },
-  {
-    id: 'gymtracker-android',
-    title: 'GymTracker Android',
-    category: 'Native Android app',
-    description:
-      'A Kotlin port of the iPhone strength tracker. Log a workout offline, compare each exercise with your previous sets, and save completed sessions on the device.',
-    technologies: ['Kotlin', 'Jetpack Compose', 'Room', 'DataStore'],
-    highlights: [
-      'Start from 37 exercises and six preset splits, or create your own plan',
-      'Edit past workouts and compare estimated one-rep max over time',
-      'Switch between pounds and kilograms and share workout history as CSV',
-    ],
-    repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod',
-    preview: {
-      image: 'projects/gymtracker-android.png',
-      alt: 'GymTracker Android’s green launcher icon with a white barbell',
-      kind: 'app',
-    },
-  },
-  {
-    id: 'gymtracker-gf-edition',
-    title: 'GymTracker GF Edition',
-    category: 'Android workout & run tracker',
-    description:
-      'A pink edition of GymTracker that adds outdoor runs to the strength log. Record a GPS route with the screen locked, then revisit the route and splits in workout history.',
-    technologies: ['Kotlin', 'Jetpack Compose', 'Room', 'MapLibre'],
-    highlights: [
-      'Set a distance goal and hear spoken pace and distance updates',
-      'Review runs in miles or kilometers with a mapped route and splits',
-      'Recover interrupted runs with gaps marked and export run summaries to CSV',
-    ],
-    repositoryUrl:
-      'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod/tree/MyLove',
-    preview: {
-      image: 'projects/gymtracker-gf-edition.png',
-      alt: 'GF Edition’s pink Android launcher icon with a white barbell',
-      kind: 'app',
     },
   },
 ];

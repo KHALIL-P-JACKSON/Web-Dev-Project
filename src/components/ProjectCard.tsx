@@ -1,33 +1,61 @@
+import { useState } from 'react';
 import type { Project } from '../data/projects';
 import AppScreenshotPreview from './AppScreenshotPreview';
 import { currentBuild } from '../data/portfolio';
 function ProjectCard({ project }: { project: Project }) {
+  const [selectedEditionId, setSelectedEditionId] = useState<string>();
+  const editions = 'editions' in project ? project.editions : undefined;
+  const details =
+    'editions' in project
+      ? (project.editions.find((edition) => edition.id === selectedEditionId) ??
+        project.editions[0])
+      : project;
+
   return (
     <article className="project-card" aria-labelledby="selected-project">
       <h2 id="selected-project">{project.title}</h2>
-      <p>{project.description}</p>
-      {project.preview.screenshots?.length ? (
+      {editions && (
+        <div
+          className="screen-options project-editions"
+          role="group"
+          aria-label={project.title + ' editions'}
+        >
+          {editions.map((edition) => (
+            <button
+              key={edition.id}
+              type="button"
+              className="screen-option"
+              aria-pressed={edition === details}
+              onClick={() => setSelectedEditionId(edition.id)}
+            >
+              {edition.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <p>{details.description}</p>
+      {details.preview.screenshots?.length ? (
         <AppScreenshotPreview
           projectId={project.id}
           projectTitle={project.title}
-          screenshots={project.preview.screenshots}
+          screenshots={details.preview.screenshots}
         />
       ) : (
         <img
           className={
-            project.preview.kind === 'app' ? 'project-icon' : 'project-shot'
+            details.preview.kind === 'app' ? 'project-icon' : 'project-shot'
           }
-          src={import.meta.env.BASE_URL + project.preview.image}
-          alt={project.preview.alt}
+          src={import.meta.env.BASE_URL + details.preview.image}
+          alt={details.preview.alt}
         />
       )}
       <ul className="tools" aria-label="Technologies">
-        {project.technologies.map((tech) => (
+        {details.technologies.map((tech) => (
           <li key={tech}>{tech}</li>
         ))}
       </ul>
       <ul className="highlights">
-        {project.highlights.map((line) => (
+        {details.highlights.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
@@ -37,10 +65,10 @@ function ProjectCard({ project }: { project: Project }) {
         </p>
       )}
       <div className="actions">
-        {project.websiteUrl && (
+        {details.websiteUrl && (
           <a
             className="menu-button"
-            href={project.websiteUrl}
+            href={details.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -49,7 +77,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
         <a
           className="menu-button"
-          href={project.repositoryUrl}
+          href={details.repositoryUrl}
           target="_blank"
           rel="noopener noreferrer"
         >

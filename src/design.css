@@ -589,6 +589,10 @@ kbd {
 .screen-options {
   margin-block: 8px;
 }
+.project-editions .screen-option {
+  min-height: 44px;
+  padding-inline: 14px;
+}
 .screen-option {
   border: 1px solid var(--edge);
   padding: 6px 9px;
