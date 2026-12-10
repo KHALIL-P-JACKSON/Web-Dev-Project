@@ -19,7 +19,11 @@ function HeroSection() {
     <section className="menu-home" aria-labelledby="hero-heading">
       <div className="wordmark">
         <h1 id="hero-heading">KHALIL JACKSON</h1>
-        <p>Portfolio Edition</p>
+        <p className="edition-label">Portfolio Edition</p>
+        <p className="hero-proof">
+          I redesigned Chick-fil-A ordering screens for an Android app running
+          on 13,000+ devices.
+        </p>
       </div>
       <nav
         className="main-menu"
