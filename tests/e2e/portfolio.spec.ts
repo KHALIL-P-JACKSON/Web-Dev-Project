@@ -29,7 +29,7 @@ test('loads the production page and all visible images under the Pages base path
   const choices = page
     .getByRole('group', { name: 'Projects', exact: true })
     .getByRole('button');
-  await expect(choices).toHaveCount(3);
+  await expect(choices).toHaveCount(6);
   for (const choice of await choices.all()) {
     await choice.click();
     await checkImages();
@@ -134,7 +134,9 @@ test('switches real GymTracker screens with mouse and keyboard and opens the ori
 }) => {
   await page.goto('./');
   await page.getByRole('link', { name: 'Projects', exact: true }).click();
-  await page.getByRole('button', { name: /GymTracker/ }).click();
+  await page
+    .getByRole('button', { name: /^GymTracker Native iOS app$/ })
+    .click();
   const group = page.getByRole('group', { name: 'GymTracker screenshots' });
   await expect(group.getByRole('button')).toHaveCount(3);
   await expect(
@@ -222,7 +224,9 @@ test('keeps controls and screenshots inside the viewport', async ({
     ]) {
       await page.goto('./#' + screen);
       if (screen === 'Projects')
-        await page.getByRole('button', { name: /GymTracker/ }).click();
+        await page
+          .getByRole('button', { name: /^GymTracker Native iOS app$/ })
+          .click();
       const element = page.locator(selector).first();
       await element.scrollIntoViewIfNeeded();
       const bounds = await element.boundingBox();
@@ -249,7 +253,9 @@ test('reveals content on scroll and immediately honors reduced motion', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.reveal-pending')).toHaveCount(0);
   await page.goto('./#Projects');
-  await page.getByRole('button', { name: /GymTracker/ }).click();
+  await page
+    .getByRole('button', { name: /^GymTracker Native iOS app$/ })
+    .click();
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   await expect(page.locator('.phone-screenshot')).toHaveCSS(
     'transition-duration',

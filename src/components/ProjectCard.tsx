@@ -14,7 +14,9 @@ function ProjectCard({ project }: { project: Project }) {
         />
       ) : (
         <img
-          className="project-shot"
+          className={
+            project.preview.kind === 'app' ? 'project-icon' : 'project-shot'
+          }
           src={import.meta.env.BASE_URL + project.preview.image}
           alt={project.preview.alt}
         />

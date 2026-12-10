@@ -458,6 +458,11 @@ kbd {
 .project-card > p {
   margin: 9px 0 16px;
 }
+.project-icon {
+  width: 80px;
+  height: 80px;
+  display: block;
+}
 .project-shot {
   display: block;
   width: 100%;
