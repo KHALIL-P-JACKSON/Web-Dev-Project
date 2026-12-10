@@ -104,7 +104,9 @@ test('keeps résumé and contact available away from the title screen', async ({
   await contact.click();
   await expect(page).toHaveURL(/#Contact$/);
   await expect(contact).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('heading', { name: 'Get in touch' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Get in touch' })
+  ).toBeVisible();
   await page.goto('./#Experience');
   await expect(contact).toBeVisible();
   await expect(contact).not.toHaveAttribute('aria-current');
