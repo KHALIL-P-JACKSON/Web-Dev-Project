@@ -3,7 +3,7 @@ import HeroSection from './components/HeroSection';
 import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
-import { portrait } from './data/portfolio';
+import { portrait, resumeUrl } from './data/portfolio';
 
 function readScreen() {
   switch (window.location.hash.toLowerCase()) {
@@ -84,6 +84,19 @@ function App() {
             <small>Software developer</small>
           </span>
         </a>
+        {!home && (
+          <nav className="screen-shortcuts" aria-label="Quick links">
+            <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
+              Résumé <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="#Contact"
+              aria-current={screen === 'Contact' ? 'page' : undefined}
+            >
+              Contact
+            </a>
+          </nav>
+        )}
       </header>
       <main ref={mainRef} tabIndex={-1} id="main-content">
         {home ? (

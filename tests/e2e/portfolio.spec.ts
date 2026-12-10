@@ -10,6 +10,8 @@ test('loads the production page and all visible images under the Pages base path
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     /Khalil/i
   );
+  const proof = page.getByText(/Android app running on 13,000\+ devices/);
+  await expect(proof).toBeVisible();
   const profile = page.getByRole('region', { name: 'About me' });
   await expect(
     profile.getByRole('img', { name: /Khalil Jackson/ })
@@ -18,6 +20,8 @@ test('loads the production page and all visible images under the Pages base path
   await expect(profile.getByRole('listitem')).toHaveCount(3);
   const menu = page.getByRole('navigation', { name: 'Main navigation' });
   const menuBounds = await menu.boundingBox();
+  const proofBounds = await proof.boundingBox();
+  expect(proofBounds!.y + proofBounds!.height).toBeLessThan(menuBounds!.y);
   const profileBounds = await profile.boundingBox();
   expect(profileBounds!.y).toBeGreaterThan(menuBounds!.y + menuBounds!.height);
   async function checkImages() {
@@ -87,6 +91,27 @@ test('supports skip-link keyboard navigation and section anchors', async ({
   ).toHaveAttribute('href', 'mailto:Jacksonkhalil05@gmail.com');
 });
 
+test('keeps résumé and contact available away from the title screen', async ({
+  page,
+}) => {
+  await page.goto('./#Projects');
+  const shortcuts = page.getByRole('navigation', { name: 'Quick links' });
+  await expect(shortcuts.getByRole('link', { name: 'Résumé' })).toHaveAttribute(
+    'href',
+    '/Web-Dev-Project/khalil-jackson-resume.pdf'
+  );
+  const contact = shortcuts.getByRole('link', { name: 'Contact', exact: true });
+  await contact.click();
+  await expect(page).toHaveURL(/#Contact$/);
+  await expect(contact).toHaveAttribute('aria-current', 'page');
+  await expect(
+    page.getByRole('heading', { name: 'Get in touch' })
+  ).toBeVisible();
+  await page.goto('./#Experience');
+  await expect(contact).toBeVisible();
+  await expect(contact).not.toHaveAttribute('aria-current');
+});
+
 test('uses Night with a light system preference and a saved Day preference', async ({
   page,
 }) => {
@@ -104,9 +129,9 @@ test('switches real GymTracker screens with mouse and keyboard and opens the ori
 }) => {
   await page.goto('./');
   await page.getByRole('link', { name: 'Projects', exact: true }).click();
-  await page
-    .getByRole('button', { name: /^GymTracker iOS & Android apps$/ })
-    .click();
+  await expect(
+    page.getByRole('button', { name: /^GymTracker iOS & Android apps$/ })
+  ).toHaveAttribute('aria-pressed', 'true');
   const editions = page.getByRole('group', { name: 'GymTracker editions' });
   const code = page.getByRole('link', { name: 'View code' });
   const ios = editions.getByRole('button', { name: 'iOS', exact: true });
@@ -118,7 +143,24 @@ test('switches real GymTracker screens with mouse and keyboard and opens the ori
   });
   await android.click();
   await expect(android).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByAltText(/green launcher icon/)).toBeVisible();
+  const androidHome = page.getByRole('img', {
+    name: /GymTracker Android home screen/,
+  });
+  await expect(androidHome).toBeVisible();
+  await expect(androidHome).toHaveAttribute(
+    'src',
+    '/Web-Dev-Project/projects/gymtracker-android-home.png'
+  );
+  await expect
+    .poll(() =>
+      androidHome.evaluate(
+        (image: HTMLImageElement) =>
+          image.complete &&
+          image.naturalWidth === 1080 &&
+          image.naturalHeight === 2400
+      )
+    )
+    .toBe(true);
   await expect(code).toHaveAttribute(
     'href',
     'https://github.com/KHALIL-P-JACKSON/Gym-app-andriod'
@@ -231,12 +273,9 @@ test('keeps controls and screenshots inside the viewport', async ({
       ['Home', '.main-menu'],
       ['Experience', '.field-photo-grid'],
       ['Projects', '.app-screen-preview'],
+      ['Contact', '.screen-shortcuts'],
     ]) {
       await page.goto('./#' + screen);
-      if (screen === 'Projects')
-        await page
-          .getByRole('button', { name: /^GymTracker iOS & Android apps$/ })
-          .click();
       const element = page.locator(selector).first();
       await element.scrollIntoViewIfNeeded();
       const bounds = await element.boundingBox();
@@ -244,6 +283,8 @@ test('keeps controls and screenshots inside the viewport', async ({
       expect(bounds!.x).toBeGreaterThanOrEqual(0);
       expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
     }
+    await page.goto('./#Projects');
+    await expect(page.locator('.phone-screenshot')).toBeVisible();
     const screenshot = await page.locator('.phone-screenshot').boundingBox();
     expect(screenshot).not.toBeNull();
     expect(screenshot!.width / screenshot!.height).toBeCloseTo(588 / 1280, 2);

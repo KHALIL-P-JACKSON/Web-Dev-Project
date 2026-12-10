@@ -42,24 +42,26 @@ function AppScreenshotPreview({
       </a>
       <div className="screen-picker">
         <p className="eyebrow">Inside the app</p>
-        <div
-          className="screen-options"
-          role="group"
-          aria-label={`${projectTitle} screenshots`}
-        >
-          {screenshots.map((screen) => (
-            <button
-              key={screen.id}
-              type="button"
-              className="screen-option"
-              aria-pressed={active.id === screen.id}
-              aria-controls={previewId}
-              onClick={() => setSelectedId(screen.id)}
-            >
-              {screen.label}
-            </button>
-          ))}
-        </div>
+        {screenshots.length > 1 && (
+          <div
+            className="screen-options"
+            role="group"
+            aria-label={`${projectTitle} screenshots`}
+          >
+            {screenshots.map((screen) => (
+              <button
+                key={screen.id}
+                type="button"
+                className="screen-option"
+                aria-pressed={active.id === screen.id}
+                aria-controls={previewId}
+                onClick={() => setSelectedId(screen.id)}
+              >
+                {screen.label}
+              </button>
+            ))}
+          </div>
+        )}
         <p className="screen-preview-label" aria-live="polite">
           {active.label} screen
         </p>

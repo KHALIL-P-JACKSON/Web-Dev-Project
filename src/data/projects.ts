@@ -37,48 +37,6 @@ export type Project = {
 // Images are relative to public/; ProjectCard resolves the GitHub Pages base path.
 export const projects: Project[] = [
   {
-    id: 'dluxe-beauty',
-    title: 'D’Luxe Beauty',
-    category: 'Business website',
-    description:
-      'A nail studio site where clients compare acrylic and gel services, choose a design, and sign in to request an appointment.',
-    technologies: ['React', 'TypeScript', 'Vite'],
-    highlights: [
-      'Service and length-based pricing carries through to the booking form',
-      'A photo carousel shows finished sets and nail art',
-      'Client accounts keep contact details ready for the next booking request',
-    ],
-    repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/D-Scott-Site',
-    websiteUrl: 'https://khalil-p-jackson.github.io/D-Scott-Site/',
-    preview: {
-      image: 'projects/dluxe-beauty.jpg',
-      alt: 'D’Luxe Beauty homepage with service pricing and booking links beside a featured nail set',
-      kind: 'website',
-    },
-  },
-  {
-    id: 'portfolio',
-    title: 'Personal Portfolio',
-    category: 'Portfolio website',
-    description:
-      'My published portfolio brings project demos, software field-testing photos, and career milestones together on GitHub Pages.',
-    technologies: ['React', 'TypeScript', 'Radix UI', 'Vite'],
-    highlights: [
-      'Switch between real GymTracker screens in the project showcase',
-      'Open full-size field photos and the résumé from the experience section',
-      'Keyboard navigation through the project showcase',
-    ],
-    repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Web-Dev-Project',
-    websiteUrl: 'https://khalil-p-jackson.github.io/Web-Dev-Project/',
-    buildNote:
-      'Rebuilding this portfolio around a keyboard-friendly game menu and a project selector with screenshots.',
-    preview: {
-      image: 'projects/portfolio.jpg',
-      alt: 'Khalil Jackson’s portfolio homepage with introduction and profile photo',
-      kind: 'website',
-    },
-  },
-  {
     id: 'gymtracker',
     title: 'GymTracker',
     category: 'iOS & Android apps',
@@ -143,6 +101,16 @@ export const projects: Project[] = [
           image: 'projects/gymtracker-android.png',
           alt: 'GymTracker Android’s green launcher icon with a white barbell',
           kind: 'app',
+          screenshots: [
+            {
+              id: 'android-home',
+              label: 'Android home',
+              image: 'projects/gymtracker-android-home.png',
+              alt: 'GymTracker Android home screen with Start Workout, workout totals, and the Strength Progress panel',
+              width: 1080,
+              height: 2400,
+            },
+          ],
         },
       },
       {
@@ -167,6 +135,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'dluxe-beauty',
+    title: 'D’Luxe Beauty',
+    category: 'Business website',
+    description:
+      'A nail studio site where clients compare acrylic and gel services, choose a design, and sign in to request an appointment.',
+    technologies: ['React', 'TypeScript', 'Vite'],
+    highlights: [
+      'Service and length-based pricing carries through to the booking form',
+      'A photo carousel shows finished sets and nail art',
+      'Client accounts keep contact details ready for the next booking request',
+    ],
+    repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/D-Scott-Site',
+    websiteUrl: 'https://khalil-p-jackson.github.io/D-Scott-Site/',
+    preview: {
+      image: 'projects/dluxe-beauty.jpg',
+      alt: 'D’Luxe Beauty homepage with service pricing and booking links beside a featured nail set',
+      kind: 'website',
+    },
+  },
+  {
     id: 'com-un',
     title: 'Com-un',
     category: 'Community web app',
@@ -183,6 +171,28 @@ export const projects: Project[] = [
     preview: {
       image: 'projects/com-un.jpg',
       alt: 'Com-un homepage with navigation for the community feed, internships, event map, and saved listings',
+      kind: 'website',
+    },
+  },
+  {
+    id: 'portfolio',
+    title: 'Personal Portfolio',
+    category: 'Portfolio website',
+    description:
+      'My published portfolio brings project demos, software field-testing photos, and career milestones together on GitHub Pages.',
+    technologies: ['React', 'TypeScript', 'Radix UI', 'Vite'],
+    highlights: [
+      'Switch between real GymTracker screens in the project showcase',
+      'Open full-size field photos and the résumé from the experience section',
+      'Keyboard navigation through the project showcase',
+    ],
+    repositoryUrl: 'https://github.com/KHALIL-P-JACKSON/Web-Dev-Project',
+    websiteUrl: 'https://khalil-p-jackson.github.io/Web-Dev-Project/',
+    buildNote:
+      'Rebuilding this portfolio around a keyboard-friendly game menu and a project selector with screenshots.',
+    preview: {
+      image: 'projects/portfolio.jpg',
+      alt: 'Khalil Jackson’s portfolio homepage with introduction and profile photo',
       kind: 'website',
     },
   },
