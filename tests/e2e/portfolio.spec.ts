@@ -15,6 +15,11 @@ test('loads the production page and all visible images under the Pages base path
     profile.getByRole('img', { name: /Khalil Jackson/ })
   ).toBeVisible();
   await expect(profile).toContainText('Kennesaw State University');
+  await expect(profile.getByRole('listitem')).toHaveCount(3);
+  const menu = page.getByRole('navigation', { name: 'Main navigation' });
+  const menuBounds = await menu.boundingBox();
+  const profileBounds = await profile.boundingBox();
+  expect(profileBounds!.y).toBeGreaterThan(menuBounds!.y + menuBounds!.height);
   async function checkImages() {
     for (const image of await page.locator('img').all()) {
       await image.scrollIntoViewIfNeeded();
@@ -287,7 +292,6 @@ test('reveals content on scroll and immediately honors reduced motion', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('./');
   await page.goto('./#About');
   const reveal = page.locator('.field-gallery-heading').first();
   await reveal.scrollIntoViewIfNeeded();

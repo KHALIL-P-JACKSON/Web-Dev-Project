@@ -37,24 +37,6 @@ function HeroSection() {
         <h1 id="hero-heading">KHALIL JACKSON</h1>
         <p>Portfolio Edition</p>
       </div>
-      <section className="home-profile" aria-labelledby="home-profile-heading">
-        <img
-          src={import.meta.env.BASE_URL + portrait.image}
-          alt={portrait.alt}
-          width={portrait.width}
-          height={portrait.height}
-          style={{ objectPosition: portrait.position }}
-        />
-        <div>
-          <h2 id="home-profile-heading">About me</h2>
-          <p>
-            I’m a software engineer in Atlanta and an Information Technology
-            Honors Scholar at Kennesaw State University. At Chick-fil-A’s
-            Support Center, I worked on Android point-of-sale software and built
-            internal tools and automations.
-          </p>
-        </div>
-      </section>
       <nav
         ref={menuRef}
         className="main-menu"
@@ -94,6 +76,47 @@ function HeroSection() {
         <kbd>↓</kbd> Navigate <span />
         <kbd>Enter</kbd> Select
       </p>
+      <section className="home-profile" aria-labelledby="home-profile-heading">
+        <div className="profile-intro">
+          <img
+            src={import.meta.env.BASE_URL + portrait.image}
+            alt={portrait.alt}
+            width={portrait.width}
+            height={portrait.height}
+            style={{ objectPosition: portrait.position }}
+          />
+          <div>
+            <h2 id="home-profile-heading">About me</h2>
+            <p>
+              I’m a software engineer in Atlanta and an Information Technology
+              Honors Scholar at Kennesaw State University. My work at
+              Chick-fil-A ranged from Android checkout screens used in
+              restaurants to internal tools that automated manual tasks.
+            </p>
+          </div>
+        </div>
+        <ul className="profile-highlights" aria-label="Highlights">
+          <li>
+            <h3>Android point of sale</h3>
+            <p>
+              Redesigned ordering screens for an app running on 13,000+ devices.
+            </p>
+          </li>
+          <li>
+            <h3>Software testing</h3>
+            <p>
+              Added 469 Kotlin tests for ordering, payments, and connectivity.
+            </p>
+          </li>
+          <li>
+            <h3>Side projects</h3>
+            <p>
+              Built GymTracker for iOS and Android and Com-un, a community
+              discovery demo.
+            </p>
+          </li>
+        </ul>
+      </section>
     </section>
   );
 }
