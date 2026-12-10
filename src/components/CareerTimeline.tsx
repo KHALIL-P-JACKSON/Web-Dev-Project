@@ -1,22 +1,20 @@
 import { milestones } from '../data/portfolio';
 
-function CareerTimeline() {
+export default function CareerTimeline() {
   return (
-    <div className="career-journey">
-      <h3>My journey so far</h3>
-      <ol className="career-timeline">
-        {milestones.map((milestone) => (
-          <li key={milestone.id}>
-            <span className="timeline-marker" aria-hidden="true" />
-            <span className="eyebrow">{milestone.label}</span>
-            <h4>{milestone.title}</h4>
-            <p className="timeline-role">{milestone.role}</p>
-            <p>{milestone.description}</p>
-          </li>
-        ))}
-      </ol>
+    <div className="experience-list">
+      {milestones.map((job) => (
+        <article key={job.id}>
+          <p className="job-dates">{job.dates}</p>
+          <h2>{job.role}</h2>
+          <strong>{job.employer} · Atlanta, Georgia</strong>
+          <ul className="highlights">
+            {job.work.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
   );
 }
-
-export default CareerTimeline;

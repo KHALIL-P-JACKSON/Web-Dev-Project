@@ -28,7 +28,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
-      - name: Save tested production build
+      - name: Save production build for browser tests and deployment
         uses: actions/upload-artifact@v7
         with:
           name: production-site
@@ -51,6 +51,7 @@ jobs:
 
   browsers:
     name: Browser tests (${{ matrix.project }})
+    needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -70,8 +71,15 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Download the production build
+        uses: actions/download-artifact@v8
+        with:
+          name: production-site
+          path: dist
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run test:e2e -- --project=${{ matrix.project }}
+        env:
+          PLAYWRIGHT_USE_BUILD_ARTIFACT: '1'
       - name: Save browser reports and failure traces
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

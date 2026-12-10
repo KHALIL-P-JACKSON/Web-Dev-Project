@@ -1,135 +1,90 @@
-import ArrowIcon from './ArrowIcon';
-import AppScreenshotPreview from './AppScreenshotPreview';
+import { useState } from 'react';
 import type { Project } from '../data/projects';
+import AppScreenshotPreview from './AppScreenshotPreview';
 
-interface ProjectCardProps {
-  project: Project;
-}
+function ProjectCard({ project }: { project: Project }) {
+  const [selectedEditionId, setSelectedEditionId] = useState<string>();
+  const editions = 'editions' in project ? project.editions : undefined;
+  const details =
+    'editions' in project
+      ? (project.editions.find((edition) => edition.id === selectedEditionId) ??
+        project.editions[0])
+      : project;
 
-function ProjectCard({ project }: ProjectCardProps) {
-  const isApp = project.preview.kind === 'app';
-  const imageUrl = `${import.meta.env.BASE_URL}${project.preview.image}`;
   return (
-    <article
-      className={`project-card ${project.featured ? 'project-card-featured' : ''}`}
-      aria-labelledby={`${project.id}-title`}
-    >
-      <div className={`project-stage project-stage--${project.id}`}>
-        {isApp && project.preview.screenshots?.length ? (
-          <AppScreenshotPreview
-            projectId={project.id}
-            projectTitle={project.title}
-            screenshots={project.preview.screenshots}
-          />
-        ) : isApp ? (
-          <div className="phone-frame">
-            <div className="phone-island" aria-hidden="true" />
-            <div className="phone-cover">
-              <span className="phone-category">Native iOS app</span>
-              <img
-                src={imageUrl}
-                alt={project.preview.alt}
-                width="1024"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-              <strong>{project.title}</strong>
-              <span>Train. Track. Progress.</span>
-              <div className="phone-features">
-                Workout logging
-                <br />
-                Training plans
-                <br />
-                Strength progress
-              </div>
-            </div>
-            <div className="phone-home" aria-hidden="true" />
-          </div>
-        ) : (
-          <div className="browser-frame">
-            <div className="project-browser-bar" aria-hidden="true">
-              <div>
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="browser-address">
-                {project.websiteUrl
-                  ? new URL(project.websiteUrl).pathname
-                  : project.title}
-              </span>
-              <span>
-                <ArrowIcon />
-              </span>
-            </div>
-            <div className="browser-image">
-              <img
-                src={imageUrl}
-                alt={project.preview.alt}
-                width="1280"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        )}
-        <span className="stage-caption">
-          {isApp ? 'Built for iPhone' : 'Designed for the web'}{' '}
-          <span aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </span>
-      </div>
-      <div className="project-content">
-        <p className="eyebrow">
-          {project.featured ? 'Featured project / ' : ''}
-          {project.category}
-        </p>
-        <h3 id={`${project.id}-title`}>{project.title}</h3>
-        <p className="project-description">{project.description}</p>
-        <ul className="skill-tags" aria-label={`${project.title} technologies`}>
-          {project.technologies.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
-        <ul className="project-highlights">
-          {project.highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
-        <div className="project-actions">
-          {project.websiteUrl && (
-            <a
-              className="button button-small"
-              href={project.websiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${project.title} website (opens in a new tab)`}
+    <article className="project-card" aria-labelledby="selected-project">
+      <h2 id="selected-project">{project.title}</h2>
+      {editions && (
+        <div
+          className="screen-options project-editions"
+          role="group"
+          aria-label={project.title + ' editions'}
+        >
+          {editions.map((edition) => (
+            <button
+              key={edition.id}
+              type="button"
+              className="screen-option"
+              aria-pressed={edition === details}
+              onClick={() => setSelectedEditionId(edition.id)}
             >
-              Visit website{' '}
-              <span aria-hidden="true">
-                <ArrowIcon />
-              </span>
-            </a>
-          )}
+              {edition.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <p>{details.description}</p>
+      {details.preview.screenshots?.length ? (
+        <AppScreenshotPreview
+          projectId={project.id}
+          projectTitle={project.title}
+          screenshots={details.preview.screenshots}
+        />
+      ) : (
+        <img
+          className={
+            details.preview.kind === 'app' ? 'project-icon' : 'project-shot'
+          }
+          src={import.meta.env.BASE_URL + details.preview.image}
+          alt={details.preview.alt}
+        />
+      )}
+      <ul className="tools" aria-label="Technologies">
+        {details.technologies.map((tech) => (
+          <li key={tech}>{tech}</li>
+        ))}
+      </ul>
+      <ul className="highlights">
+        {details.highlights.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      {details.buildNote && (
+        <p className="build-note">
+          <strong>Currently building</strong> {details.buildNote}
+        </p>
+      )}
+      <div className="actions">
+        {details.websiteUrl && (
           <a
-            className={isApp ? 'button button-small' : 'text-link'}
-            href={project.repositoryUrl}
+            className="menu-button"
+            href={details.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View ${project.title} code on GitHub (opens in a new tab)`}
           >
-            View code{' '}
-            <span aria-hidden="true">
-              <ArrowIcon />
-            </span>
+            Visit site ↗
           </a>
-        </div>
+        )}
+        <a
+          className="menu-button"
+          href={details.repositoryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View code ↗
+        </a>
       </div>
     </article>
   );
 }
-
 export default ProjectCard;

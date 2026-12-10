@@ -1,56 +1,44 @@
-import ArrowIcon from './ArrowIcon';
-import { Container } from '@radix-ui/themes';
-import ProjectCard from './ProjectCard';
-import Reveal from './Reveal';
+import { useState } from 'react';
 import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard';
 
 function ProjectsSection() {
-  const orderedProjects = [...projects].sort(
-    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-  );
+  const [selectedId, setSelectedId] = useState(projects[0].id);
+  const project =
+    projects.find((item) => item.id === selectedId) ?? projects[0];
   return (
-    <section
-      id="Projects"
-      aria-labelledby="projects-heading"
-      className="projects-section section-space"
-    >
-      <Container size="4" px="4">
-        <Reveal className="section-heading">
-          <div>
-            <p className="eyebrow">01 / Selected work</p>
-            <h2 id="projects-heading">
-              Ideas made <em>real.</em>
-            </h2>
-          </div>
-          <p>
-            From a local business’s home on the web to an app for everyday
-            training. A few things I’ve brought to life.
-          </p>
-        </Reveal>
-        <div className="projects-grid">
-          {orderedProjects.map((project) => (
-            <Reveal
-              key={project.id}
-              className={project.featured ? 'project-featured-slot' : ''}
-            >
-              <ProjectCard project={project} />
-            </Reveal>
-          ))}
+    <section id="Projects" aria-labelledby="projects-heading">
+      <h1 id="projects-heading">Select a project</h1>
+      <div className="project-console">
+        <div className="save-list" role="group" aria-label="Projects">
+          {projects.map((item) => {
+            const preview =
+              'editions' in item ? item.editions[0].preview : item.preview;
+            return (
+              <button
+                type="button"
+                key={item.id}
+                aria-pressed={item.id === project.id}
+                onClick={() => setSelectedId(item.id)}
+                className="save-row"
+              >
+                <img
+                  src={import.meta.env.BASE_URL + preview.image}
+                  alt=""
+                  width="58"
+                  height="58"
+                />
+                <span>
+                  <strong>{item.title}</strong>
+                  <small>{item.category}</small>
+                </span>
+              </button>
+            );
+          })}
         </div>
-        <a
-          className="text-link projects-github-link"
-          href="https://github.com/KHALIL-P-JACKSON"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          More from my workbench on GitHub{' '}
-          <span aria-hidden="true">
-            <ArrowIcon />
-          </span>
-        </a>
-      </Container>
+        <ProjectCard key={project.id} project={project} />
+      </div>
     </section>
   );
 }
-
 export default ProjectsSection;

@@ -7,26 +7,9 @@
       name="description"
       content="Khalil Jackson — software developer, KSU Information Technology student, and builder of thoughtful web and native app experiences."
     />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <title>Khalil Jackson — Software Developer</title>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <script>
-      // Apply the saved theme before React loads to avoid a bright flash.
-      (() => {
-        let saved;
-        try {
-          saved = localStorage.getItem('kj-color-mode');
-        } catch {}
-        const mode =
-          saved === 'light' || saved === 'dark'
-            ? saved
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.dataset.theme = mode;
-        document.documentElement.style.colorScheme = mode;
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>
