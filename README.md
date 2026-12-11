@@ -13,6 +13,8 @@ npm run dev
 
 Open the Vite URL at `/Web-Dev-Project/`. Vite uses that base path locally and on GitHub Pages.
 
+Choose **Play walkthrough** from the main menu to follow the pixel character to GymTracker and Contact. You can advance at your own pace, stop anytime, or use the normal menu without starting the tour.
+
 ## Find and update content
 
 | Content                                                    | Location                         |

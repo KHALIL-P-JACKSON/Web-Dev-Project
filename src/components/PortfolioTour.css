@@ -1,0 +1,98 @@
+.portfolio-tour {
+  width: min(100% - 36px, 1050px);
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+}
+.portfolio-tour--active {
+  justify-items: stretch;
+  background: #19231c;
+  border: 2px solid #879275;
+}
+.tour-controls,
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.tour-controls {
+  justify-content: space-between;
+}
+.portfolio-tour--active .tour-controls {
+  padding: 6px 12px;
+}
+.tour-location {
+  color: var(--lime);
+  font: 400 17px/1.2 var(--pixel);
+}
+.tour-button,
+.tour-stop {
+  min-height: 44px;
+  padding: 4px 10px;
+  font: 700 16px/1.2 var(--pixel);
+}
+.tour-button {
+  color: #fffdf4;
+  background: #263822;
+  border: 2px solid #a2b293;
+}
+.tour-button:hover,
+.tour-stop:hover {
+  color: var(--lime);
+}
+.tour-stop {
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.tour-track {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+  height: 98px;
+  border-bottom: 8px solid #536c3a;
+  background: repeating-linear-gradient(
+    90deg,
+    #233628 0 12.5%,
+    #26392b 12.5% 25%
+  );
+}
+.tour-traveler,
+.tour-sprite {
+  display: block;
+  width: 76px;
+  height: 94px;
+}
+.tour-traveler {
+  position: absolute;
+  left: 3%;
+  bottom: -4px;
+}
+.tour-sprite {
+  background: url('../assets/khalil-walk.png') 0 -188px / 456px 282px no-repeat;
+  image-rendering: pixelated;
+}
+.tour-sprite--wave {
+  background-position-x: -76px;
+}
+.tour-traveler--walking {
+  animation: tour-cross 720ms linear both;
+}
+.tour-traveler--walking .tour-sprite {
+  animation: tour-steps 240ms steps(6, end) infinite;
+}
+@keyframes tour-cross {
+  to {
+    left: calc(97% - 76px);
+  }
+}
+@keyframes tour-steps {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -456px 0;
+  }
+}

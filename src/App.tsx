@@ -3,9 +3,12 @@ import HeroSection from './components/HeroSection';
 import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
 import ContactSection from './components/ContactSection';
+import PortfolioTour, {
+  type PortfolioScreen,
+} from './components/PortfolioTour';
 import { portrait, resumeUrl } from './data/portfolio';
 
-function readScreen() {
+function readScreen(): PortfolioScreen {
   switch (window.location.hash.toLowerCase()) {
     case '#projects':
       return 'Projects';
@@ -28,6 +31,7 @@ function App() {
   const screen = useSyncExternalStore(subscribeToScreenChange, readScreen);
   const mainRef = useRef<HTMLElement>(null);
   const previousScreenRef = useRef(screen);
+  const tourDestinationRef = useRef<PortfolioScreen | null>(null);
   const home = screen === 'Home';
   useEffect(() => {
     const goBack = (event: KeyboardEvent) => {
@@ -46,6 +50,9 @@ function App() {
     const previous = previousScreenRef.current;
     previousScreenRef.current = screen;
     window.scrollTo(0, 0);
+    const tourArrival = tourDestinationRef.current === screen;
+    tourDestinationRef.current = null;
+    if (tourArrival) return;
     const target =
       screen === 'Home'
         ? mainRef.current?.querySelector<HTMLAnchorElement>(
@@ -98,6 +105,14 @@ function App() {
           </nav>
         )}
       </header>
+      <PortfolioTour
+        screen={screen}
+        onNavigate={(next) => {
+          tourDestinationRef.current = next;
+          window.location.hash = next;
+        }}
+        onExit={() => mainRef.current?.focus({ preventScroll: true })}
+      />
       <main ref={mainRef} tabIndex={-1} id="main-content">
         {home ? (
           <HeroSection />
